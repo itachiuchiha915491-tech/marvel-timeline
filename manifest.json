@@ -1,0 +1,16 @@
+{
+  "name": "Marvel Timeline",
+  "short_name": "Marvel",
+  "start_url": "/marvel-timeline/",
+  "scope": "/marvel-timeline/",
+  "display": "standalone",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/188/188987.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
