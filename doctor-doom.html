@@ -373,48 +373,63 @@
   </div>
 
   <script>
-    const content = {
+        const content = {
       overview: {
-        title: 'Victor von Doom',
+        title: 'Victor von Doom · Full Dossier',
         html: `
-          <p><strong>MCU Actor:</strong> Robert Downey Jr. — portraying a distinct, ruthless mastermind rather than a simple Tony Stark variant, creating an emotional shock for Thor, Steve Rogers, and Earth-616's heroes.</p>
-          <p><strong>Status (Dec 2026):</strong> Sovereign of Latveria and central threat of <em>Avengers: Doomsday</em> (2026) and <em>Avengers: Secret Wars</em> (December 17, 2027).</p>
+          <p><strong>Real Name:</strong> Victor von Doom<br>
+          <strong>Title:</strong> Sovereign Monarch of Latveria<br>
+          <strong>Home Reality:</strong> Earth-828 (retro-futuristic timeline)<br>
+          <strong>MCU Actor:</strong> Robert Downey Jr.</p>
+
+          <p><strong>Not a Tony Stark Variant:</strong> Kevin Feige confirmed Doom is a distinct, ruthless mastermind rather than an alternate-universe Tony Stark. Sharing Stark's face is a deliberate weapon—creating immediate psychological shock for Thor, Steve Rogers, and anyone who fought beside Iron Man.</p>
+
+          <p><strong>Core Motivation:</strong> Driven by Gothic ego, deep personal trauma, and contempt for a fracturing multiverse. Doom believes the heroes have abused timelines and reality itself, positioning himself as the only mind ruthless enough to impose order.</p>
+
           <p style="color:#d4af37; font-style:italic; border-left:2px solid #d4af37; padding-left:12px;">“All of you have lived stolen lives, now you must give them back.”</p>
+
+          <p><strong>MCU Status (Dec 2026):</strong> Central antagonist of <em>Avengers: Doomsday</em> (2026), leading directly into <em>Avengers: Secret Wars</em> (December 17, 2027).</p>
         `
       },
       allies: {
-        title: 'Allies & Rivals',
+        title: 'Allies, Rivals & Cast',
         html: `
           <ul>
-            <li><strong>Reed Richards (Pedro Pascal):</strong> Doom's estranged university friend turned bitter intellectual rival on Earth-828.</li>
-            <li><strong>Thor & Steve Rogers:</strong> Forced to confront a deadly foe wearing Tony Stark's face.</li>
-            <li><strong>Three-World Clash:</strong> Avengers, New Avengers, and X-Men colliding across realities.</li>
+            <li><strong>Reed Richards / Mister Fantastic (Pedro Pascal):</strong> Doom's estranged university friend turned bitter intellectual rival on Earth-828.</li>
+            <li><strong>Earth-616 Avengers:</strong> Sam Wilson, Thor, Scott Lang, and returning veterans forced to confront a foe wearing Tony Stark's face.</li>
+            <li><strong>New Avengers:</strong> Yelena Belova, Bucky Barnes, and Sentry drawn into the incursion fallout.</li>
+            <li><strong>X-Men (Earth-10005):</strong> Professor X, Magneto, and Cyclops dragged into the three-universe collision.</li>
+            <li><strong>Latverian Network:</strong> Doombots, loyalist diplomats, and arcane artifacts backing Doom's sovereign rule.</li>
           </ul>
         `
       },
       powers: {
-        title: 'Powers & Arsenal',
+        title: 'Powers, Tech & Arsenal',
         html: `
           <div class="stat-row"><div class="stat-meta"><span>SCIENTIFIC GENIUS</span><span>99%</span></div><div class="bar"><div class="fill" style="width:99%"></div></div></div>
           <div class="stat-row"><div class="stat-meta"><span>MYSTIC SORCERY</span><span>95%</span></div><div class="bar"><div class="fill" style="width:95%"></div></div></div>
           <div class="stat-row"><div class="stat-meta"><span>TITANIUM ARMOR & TECH</span><span>94%</span></div><div class="bar"><div class="fill" style="width:94%"></div></div></div>
           <div class="stat-row"><div class="stat-meta"><span>STRATEGIC MANIPULATION</span><span>98%</span></div><div class="bar"><div class="fill" style="width:98%"></div></div></div>
-          <p style="margin-top:14px;">Combines robotics, dimensional engineering, and dark sorcery inside his iron mask and emerald cloak.</p>
+          <ul style="margin-top:14px;">
+            <li><strong>Armored Suit:</strong> Nuclear-powered titanium exoskeleton with force fields, plasma emitters, and flight systems.</li>
+            <li><strong>Dark Sorcery:</strong> Master of occult spells, energy projection, and dimensional rifts.</li>
+            <li><strong>Doombots:</strong> Indistinguishable robotic decoys capable of mimicking Doom's voice, intellect, and combat output.</li>
+            <li><strong>Willpower:</strong> Unbreakable mental resistance, allowing him to outmaneuver both scientists and telepaths.</li>
+          </ul>
         `
       },
       story: {
-        title: 'Back Story & Timeline',
+        title: 'Back Story & MCU Timeline',
         html: `
           <ul>
-            <li><strong>July 2024:</strong> Announced at San Diego Comic-Con as the centerpiece of the Multiverse Saga.</li>
-            <li><strong>2025 — First Steps:</strong> Earth-828 introduces Reed Richards and Doom's universe.</li>
-            <li><strong>Dec 2026 — Doomsday:</strong> Incursions collide Earth-616, Earth-828, and Earth-10005 as Doom reshapes reality.</li>
-            <li><strong>Dec 17, 2027 — Secret Wars:</strong> The direct continuation and finale of the Multiverse Saga.</li>
+            <li><strong>July 2024 (San Diego Comic-Con):</strong> Robert Downey Jr. revealed as Doctor Doom, resetting the centerpiece of the Multiverse Saga.</li>
+            <li><strong>2025 — Fantastic Four: First Steps:</strong> Establishes Earth-828, Reed Richards, and the world that shaped Victor von Doom.</li>
+            <li><strong>December 2026 — Avengers: Doomsday:</strong> Incursions collide Earth-616, Earth-828, and Earth-10005. Doom exploits the chaos to forge a new order from the remnants.</li>
+            <li><strong>December 17, 2027 — Avengers: Secret Wars:</strong> Direct continuation of Doom's reshaped reality and the culmination of the Multiverse Saga.</li>
           </ul>
         `
       }
     };
-
     function toggleMenu() {
       document.getElementById('menuDrawer').classList.toggle('open');
     }
