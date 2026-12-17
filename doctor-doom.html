@@ -15,7 +15,7 @@
       --gold: #d4af37;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --border: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +34,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px 20px 32px;
+      padding: 24px 20px 30px;
       background:
         radial-gradient(circle at 65% 28%, rgba(22, 163, 74, 0.18), transparent 48%),
         linear-gradient(180deg, #070908 0%, #0b110d 55%, #070908 100%);
@@ -44,7 +44,7 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(7,9,8,0.28) 0%, rgba(7,9,8,0.16) 36%, rgba(7,9,8,0.86) 76%, #070908 100%),
+        linear-gradient(180deg, rgba(7,9,8,0.28) 0%, rgba(7,9,8,0.16) 36%, rgba(7,9,8,0.88) 76%, #070908 100%),
         url('doom-hero.jpg') center 22% / cover no-repeat;
       pointer-events: none;
       z-index: 0;
@@ -85,6 +85,7 @@
       color: #fff;
       width: 40px;
       height: 40px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -98,8 +99,9 @@
       right: 20px;
       z-index: 50;
       background: rgba(14, 19, 16, 0.96);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
+      border-radius: 16px;
       min-width: 190px;
       padding: 8px;
     }
@@ -108,10 +110,11 @@
       display: block;
       color: var(--text);
       text-decoration: none;
-      padding: 10px 12px;
+      padding: 10px 14px;
       font-size: 13px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      border-radius: 10px;
     }
     .menu-drawer a:hover { background: rgba(34, 197, 94, 0.14); color: var(--green); }
 
@@ -121,7 +124,7 @@
       max-width: 1120px;
       width: 100%;
       margin: auto;
-      padding: 44px 0 32px;
+      padding: 44px 0 28px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
@@ -129,11 +132,17 @@
     }
 
     .eyebrow {
+      display: inline-block;
       font-size: 11px;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.24em;
       color: var(--green);
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      background: rgba(7, 9, 8, 0.78);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      backdrop-filter: blur(8px);
     }
 
     h1 {
@@ -179,6 +188,7 @@
     }
     .learn-more:hover::before { width: 64px; }
 
+    /* iPhone-style Toggle Pills with Circular Images */
     .cards-row {
       position: relative;
       z-index: 5;
@@ -187,56 +197,78 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
-    .sub-card {
-      background: rgba(14, 19, 16, 0.78);
-      border: 1px solid var(--border);
+    .ios-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      background: rgba(20, 26, 22, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 6px 6px 12px;
       cursor: pointer;
-      text-align: left;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-      overflow: hidden;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
-    .sub-card:hover, .sub-card.active {
+
+    .ios-toggle:hover,
+    .ios-toggle:active {
       border-color: var(--green);
-      transform: translateY(-3px);
+      background: rgba(22, 42, 29, 0.78);
+      transform: translateY(-2px) scale(1.02);
     }
 
-    .sub-card-label {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.92);
-      padding: 10px 12px 8px;
+    .toggle-knob {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 68px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .sub-card-visual {
-      height: 78px;
-      position: relative;
-      overflow: hidden;
+    .ios-toggle:hover .toggle-knob {
+      border-color: var(--green);
+      transform: scale(1.05);
     }
-    .v-allies { background: linear-gradient(135deg, #16241c 0%, #2a1d11 100%); }
-    .v-powers { background: linear-gradient(135deg, #0b2e1b 0%, #16a34a 55%, #070908 100%); }
-    .v-story  { background: linear-gradient(135deg, #1f1b13 0%, #4b3a17 100%); }
 
-    .v-tag {
-      position: absolute;
-      bottom: 8px;
-      left: 10px;
+    /* Fallback gradients + your custom image files */
+    .img-allies {
+      background-image: url('allies.jpg'), linear-gradient(135deg, #1b2d22, #3b2a14);
+    }
+    .img-powers {
+      background-image: url('powers.jpg'), linear-gradient(135deg, #0b3d20, #22c55e);
+    }
+    .img-story {
+      background-image: url('story.jpg'), linear-gradient(135deg, #272013, #6b531c);
+    }
+
+    .toggle-label {
       font-size: 10px;
-      letter-spacing: 0.14em;
-      color: rgba(255,255,255,0.78);
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.94);
+      white-space: nowrap;
     }
 
+    /* Slide-up Dossier Drawer */
     .info-drawer {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
       background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       align-items: flex-end;
       justify-content: center;
     }
@@ -250,6 +282,7 @@
       background: #0d120f;
       border: 1px solid var(--green-dim);
       border-bottom: none;
+      border-radius: 24px 24px 0 0;
       padding: 24px 20px 32px;
     }
     .drawer-head {
@@ -259,21 +292,24 @@
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
+      gap: 12px;
     }
     .drawer-title {
       font-family: 'Cinzel', Georgia, serif;
-      letter-spacing: 0.16em;
-      font-size: 18px;
+      letter-spacing: 0.14em;
+      font-size: 17px;
       color: var(--green);
       text-transform: uppercase;
     }
     .close-btn {
       background: transparent;
       border: 1px solid var(--border);
+      border-radius: 999px;
       color: #fff;
-      padding: 4px 10px;
+      padding: 5px 14px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
     }
     .drawer-body p {
       font-size: 14px;
@@ -287,6 +323,7 @@
       font-size: 14px;
       line-height: 1.7;
     }
+    .drawer-body li { margin-bottom: 8px; }
     .stat-row { margin: 12px 0; }
     .stat-meta {
       display: flex;
@@ -296,13 +333,25 @@
       margin-bottom: 5px;
       color: var(--muted);
     }
-    .bar { height: 4px; background: rgba(255,255,255,0.1); }
-    .fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); }
+    .bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--green), var(--gold)); }
 
+    /* Desktop / Wide Screen Horizontal Pill Toggles */
     @media (min-width: 768px) {
       .hero-stage { padding: 32px 48px 42px; }
-      .sub-card-visual { height: 104px; }
-      .drawer-sheet { margin-bottom: 24px; border-bottom: 1px solid var(--green-dim); }
+      .cards-row { gap: 16px; max-width: 760px; margin-left: 0; }
+      .ios-toggle {
+        flex-direction: row;
+        padding: 6px 20px 6px 6px;
+        gap: 12px;
+      }
+      .toggle-knob { max-width: 52px; }
+      .toggle-label { font-size: 11px; }
+      .drawer-sheet {
+        margin-bottom: 24px;
+        border-radius: 24px;
+        border-bottom: 1px solid var(--green-dim);
+      }
     }
   </style>
 </head>
@@ -322,8 +371,8 @@
     <nav class="menu-drawer" id="menuDrawer">
       <a href="index.html">← Timeline Home</a>
       <a href="#" onclick="openDrawer('overview'); toggleMenu(); return false;">Full Profile</a>
-      <a href="#" onclick="openDrawer('allies'); toggleMenu(); return false;">Allies & Rivals</a>
-      <a href="#" onclick="openDrawer('powers'); toggleMenu(); return false;">Powers & Tech</a>
+      <a href="#" onclick="openDrawer('allies'); toggleMenu(); return false;">Allies &amp; Rivals</a>
+      <a href="#" onclick="openDrawer('powers'); toggleMenu(); return false;">Powers &amp; Tech</a>
       <a href="#" onclick="openDrawer('story'); toggleMenu(); return false;">Back Story</a>
     </nav>
 
@@ -339,25 +388,19 @@
     </section>
 
     <section class="cards-row">
-      <button class="sub-card" onclick="openDrawer('allies')">
-        <div class="sub-card-label">Allies</div>
-        <div class="sub-card-visual v-allies">
-          <span class="v-tag">Rivals & Cast</span>
-        </div>
+      <button class="ios-toggle" onclick="openDrawer('allies')">
+        <span class="toggle-knob img-allies"></span>
+        <span class="toggle-label">Allies</span>
       </button>
 
-      <button class="sub-card" onclick="openDrawer('powers')">
-        <div class="sub-card-label">Powers</div>
-        <div class="sub-card-visual v-powers">
-          <span class="v-tag">Magic & Tech</span>
-        </div>
+      <button class="ios-toggle" onclick="openDrawer('powers')">
+        <span class="toggle-knob img-powers"></span>
+        <span class="toggle-label">Powers</span>
       </button>
 
-      <button class="sub-card" onclick="openDrawer('story')">
-        <div class="sub-card-label">Back Story</div>
-        <div class="sub-card-visual v-story">
-          <span class="v-tag">MCU Timeline</span>
-        </div>
+      <button class="ios-toggle" onclick="openDrawer('story')">
+        <span class="toggle-knob img-story"></span>
+        <span class="toggle-label">Back Story</span>
       </button>
     </section>
   </div>
@@ -373,7 +416,7 @@
   </div>
 
   <script>
-          const content = {
+    const content = {
       overview: {
         title: 'Victor von Doom · Complete Profile',
         html: `
