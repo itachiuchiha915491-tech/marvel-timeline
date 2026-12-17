@@ -3,324 +3,430 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Doctor Doom | Latverian Dossier — Marvel Timeline</title>
+  <title>Doctor Doom | Marvel Timeline</title>
   <link rel="icon" type="image/png" href="icon.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0e0c;
-      --surface: #121714;
-      --surface-2: #18201b;
-      --doom-green: #16a34a;
-      --doom-glow: #22c55e;
-      --gold: #e5b84b;
-      --crimson: #dc2626;
-      --text: #f3f4f0;
-      --muted: #a3afa7;
-      --border: #2c3830;
+      --bg: #070908;
+      --panel: #0e1310;
+      --green: #22c55e;
+      --green-dim: #15803d;
+      --gold: #d4af37;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      line-height: 1.55;
-      background-image:
-        linear-gradient(rgba(22,163,74,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(22,163,74,0.06) 1px, transparent 1px);
-      background-size: 28px 28px;
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Matches your Marvel Timeline top nav bar */
+    .hero-stage {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 20px 32px;
+      background:
+        radial-gradient(circle at 65% 28%, rgba(22, 163, 74, 0.18), transparent 48%),
+        linear-gradient(180deg, #070908 0%, #0b110d 55%, #070908 100%);
+    }
+
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7,9,8,0.28) 0%, rgba(7,9,8,0.16) 36%, rgba(7,9,8,0.86) 76%, #070908 100%),
+        url('doom-hero.jpg') center 22% / cover no-repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .topbar {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 16px;
-      background: #0b0e0c; border-bottom: 2px solid var(--border);
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
     }
+
     .brand {
-      font-weight: 800; font-size: 16px; line-height: 0.95;
-      letter-spacing: -0.02em; text-decoration: none; color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      color: #fff;
     }
-    .brand span { color: var(--doom-glow); display: block; }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
-    .nav-btn {
-      font-family: 'Space Mono', monospace; font-size: 11px;
-      padding: 6px 10px; border: 1.5px solid var(--border);
-      color: var(--text); text-decoration: none; background: var(--surface);
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .nav-btn.active {
-      border-color: var(--doom-glow); color: var(--doom-glow);
-      box-shadow: 2px 2px 0 var(--doom-green);
-    }
-
-    .container { max-width: 820px; margin: 0 auto; padding: 20px 16px 64px; }
-
-    /* Hero Dossier Card */
-    .hero {
-      border: 2px solid var(--doom-green);
-      background: linear-gradient(145deg, #0f1a13 0%, #0b0e0c 60%, #1d150a 100%);
-      padding: 22px; margin-bottom: 18px;
-      box-shadow: 6px 6px 0 var(--doom-green);
-      position: relative; overflow: hidden;
-    }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .badge {
-      font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700;
-      padding: 4px 8px; border: 1px solid var(--doom-glow);
-      color: var(--doom-glow); text-transform: uppercase; background: rgba(22,163,74,0.12);
-    }
-    .badge.gold { border-color: var(--gold); color: var(--gold); background: rgba(229,184,75,0.12); }
-    .badge.red { border-color: var(--crimson); color: #f87171; background: rgba(220,38,38,0.12); }
-    h1 { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 10px; }
-    .hero-sub { color: var(--muted); font-size: 15px; max-width: 60ch; }
-    .quote-box {
-      margin-top: 16px; padding: 12px 14px;
-      border-left: 4px solid var(--gold);
-      background: rgba(255,255,255,0.04);
-      font-family: 'Space Mono', monospace; font-size: 12.5px; color: #f3e5b8;
+    .brand-mark {
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      padding: 2px 6px;
+      letter-spacing: -0.04em;
     }
 
-    /* Spoiler Banner (inspired by your Infinity Stones page) */
-    .spoiler-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; margin-bottom: 20px;
-      border: 2px solid var(--gold); background: #1e190c;
-      font-family: 'Space Mono', monospace; font-size: 12px;
-    }
-    .spoiler-tag {
-      background: var(--gold); color: #000; font-weight: 700;
-      padding: 2px 7px; margin-right: 8px;
-    }
-    .toggle-btn {
-      background: transparent; color: var(--gold); border: 1.5px solid var(--gold);
-      padding: 5px 10px; font-family: 'Space Mono', monospace; font-size: 11px;
-      cursor: pointer; white-space: nowrap;
+    .menu-btn {
+      background: rgba(7, 9, 8, 0.65);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 18px;
     }
 
-    /* Interactive Tabs */
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px;
+    .menu-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      z-index: 50;
+      background: rgba(14, 19, 16, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      min-width: 190px;
+      padding: 8px;
     }
-    .tab {
-      font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
-      padding: 10px 6px; border: 2px solid var(--border); background: var(--surface);
-      color: var(--muted); cursor: pointer; text-transform: uppercase;
-      transition: 0.15s ease;
+    .menu-drawer.open { display: block; }
+    .menu-drawer a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 12px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
-    .tab.active {
-      background: var(--doom-green); color: #041108; border-color: var(--doom-glow);
-      box-shadow: 3px 3px 0 #fff;
-    }
-    .panel { display: none; }
-    .panel.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .menu-drawer a:hover { background: rgba(34, 197, 94, 0.14); color: var(--green); }
 
-    /* Cards & Grids */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .card {
-      background: var(--surface); border: 2px solid var(--border);
-      padding: 16px; box-shadow: 4px 4px 0 #000;
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 1120px;
+      width: 100%;
+      margin: auto;
+      padding: 44px 0 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: end;
     }
-    .card h3 { font-size: 15px; margin-bottom: 6px; color: var(--doom-glow); text-transform: uppercase; font-family: 'Space Mono', monospace; }
-    .card p, .card li { font-size: 13.5px; color: var(--muted); }
-    .card ul { padding-left: 18px; margin-top: 6px; }
-    .card li { margin-bottom: 4px; }
 
-    /* Stat Bars */
-    .stat-row { margin-bottom: 12px; }
-    .stat-head { display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 11.5px; margin-bottom: 4px; }
-    .bar-bg { height: 10px; background: #070a08; border: 1px solid var(--border); }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--doom-green), var(--gold)); }
-
-    /* Timeline Items */
-    .tl-item {
-      border-left: 3px solid var(--doom-green); padding: 0 0 18px 16px; position: relative;
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
-    .tl-item::before {
-      content: ''; position: absolute; left: -7px; top: 4px;
-      width: 11px; height: 11px; background: var(--doom-glow); border: 2px solid #000;
+
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 9vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+      margin-bottom: 16px;
     }
-    .tl-year { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--gold); font-weight: 700; }
-    .tl-title { font-size: 16px; font-weight: 700; margin: 2px 0 4px; }
-    .tl-desc { font-size: 13.5px; color: var(--muted); }
 
-    .spoiler-content.blurred { filter: blur(6px); user-select: none; pointer-events: none; }
+    .bio {
+      max-width: 440px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(243, 244, 246, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      font-weight: 300;
+      margin-bottom: 22px;
+    }
 
-    @media (max-width: 520px) {
-      .tabs { grid-template-columns: repeat(2, 1fr); }
+    .learn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .learn-more::before {
+      content: '';
+      width: 42px;
+      height: 1px;
+      background: var(--green);
+      display: inline-block;
+      transition: width 0.25s ease;
+    }
+    .learn-more:hover::before { width: 64px; }
+
+    .cards-row {
+      position: relative;
+      z-index: 5;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .sub-card {
+      background: rgba(14, 19, 16, 0.78);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      overflow: hidden;
+    }
+    .sub-card:hover, .sub-card.active {
+      border-color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    .sub-card-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      padding: 10px 12px 8px;
+    }
+
+    .sub-card-visual {
+      height: 78px;
+      position: relative;
+      overflow: hidden;
+    }
+    .v-allies { background: linear-gradient(135deg, #16241c 0%, #2a1d11 100%); }
+    .v-powers { background: linear-gradient(135deg, #0b2e1b 0%, #16a34a 55%, #070908 100%); }
+    .v-story  { background: linear-gradient(135deg, #1f1b13 0%, #4b3a17 100%); }
+
+    .v-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.78);
+      text-transform: uppercase;
+    }
+
+    .info-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .info-drawer.open { display: flex; }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 720px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #0d120f;
+      border: 1px solid var(--green-dim);
+      border-bottom: none;
+      padding: 24px 20px 32px;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .drawer-title {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.16em;
+      font-size: 18px;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .drawer-body p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #d1d5db;
+      margin-bottom: 12px;
+    }
+    .drawer-body ul {
+      padding-left: 18px;
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .stat-row { margin: 12px 0; }
+    .stat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .bar { height: 4px; background: rgba(255,255,255,0.1); }
+    .fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); }
+
+    @media (min-width: 768px) {
+      .hero-stage { padding: 32px 48px 42px; }
+      .sub-card-visual { height: 104px; }
+      .drawer-sheet { margin-bottom: 24px; border-bottom: 1px solid var(--green-dim); }
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <a href="index.html" class="brand">MARVEL <span>DOSSIER</span></a>
-    <nav class="nav-links">
-      <a href="index.html" class="nav-btn">Timeline</a>
-      <a href="doctor-doom.html" class="nav-btn active">Doctor Doom</a>
+  <div class="hero-stage">
+    <div class="hero-bg-art"></div>
+
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MARVEL</span>
+        <span>DOSSIER</span>
+      </a>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">≡</button>
+    </header>
+
+    <nav class="menu-drawer" id="menuDrawer">
+      <a href="index.html">← Timeline Home</a>
+      <a href="#" onclick="openDrawer('overview'); toggleMenu(); return false;">Full Profile</a>
+      <a href="#" onclick="openDrawer('allies'); toggleMenu(); return false;">Allies & Rivals</a>
+      <a href="#" onclick="openDrawer('powers'); toggleMenu(); return false;">Powers & Tech</a>
+      <a href="#" onclick="openDrawer('story'); toggleMenu(); return false;">Back Story</a>
     </nav>
-  </header>
 
-  <main class="container">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="badge-row">
-        <span class="badge">FILE: LATV-001</span>
-        <span class="badge gold">EARTH-828</span>
-        <span class="badge red">UPDATED DEC 2026</span>
-      </div>
-      <h1>DOCTOR DOOM</h1>
-      <p class="hero-sub">
-        Victor von Doom — sovereign monarch of Latveria, genius scientist, master sorcerer, and the central threat of the Multiverse Saga in <strong>Avengers: Doomsday</strong> (2026) and <strong>Avengers: Secret Wars</strong> (2027).
-      </p>
-      <div class="quote-box">
-        “All of you have lived stolen lives, now you must give them back.”
-      </div>
-    </section>
-
-    <!-- SPOILER CONTROL -->
-    <div class="spoiler-banner">
+    <section class="hero-content">
       <div>
-        <span class="spoiler-tag">SPOILERS</span>
-        Includes <em>Avengers: Doomsday</em> (Dec 2026) plot details.
+        <div class="eyebrow">Earth-828 · Latveria</div>
+        <h1>DOCTOR<br>DOOM</h1>
+        <p class="bio">
+          After reshaping the scientific frontier of Earth-828, Victor von Doom rises as the sovereign monarch of Latveria and the supreme threat of the Multiverse Saga in <em>Avengers: Doomsday</em> (2026) and <em>Avengers: Secret Wars</em> (2027).
+        </p>
+        <button class="learn-more" onclick="openDrawer('overview')">Learn more</button>
       </div>
-      <button class="toggle-btn" id="spoilerToggle" onclick="toggleSpoilers()">HIDE SPOILERS</button>
+    </section>
+
+    <section class="cards-row">
+      <button class="sub-card" onclick="openDrawer('allies')">
+        <div class="sub-card-label">Allies</div>
+        <div class="sub-card-visual v-allies">
+          <span class="v-tag">Rivals & Cast</span>
+        </div>
+      </button>
+
+      <button class="sub-card" onclick="openDrawer('powers')">
+        <div class="sub-card-label">Powers</div>
+        <div class="sub-card-visual v-powers">
+          <span class="v-tag">Magic & Tech</span>
+        </div>
+      </button>
+
+      <button class="sub-card" onclick="openDrawer('story')">
+        <div class="sub-card-label">Back Story</div>
+        <div class="sub-card-visual v-story">
+          <span class="v-tag">MCU Timeline</span>
+        </div>
+      </button>
+    </section>
+  </div>
+
+  <div class="info-drawer" id="infoDrawer" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <div class="drawer-title" id="drawerTitle">Overview</div>
+        <button class="close-btn" onclick="closeDrawer()">CLOSE</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
     </div>
-
-    <!-- INTERACTIVE TABS -->
-    <div class="tabs">
-      <button class="tab active" onclick="openTab('overview', this)">Overview</button>
-      <button class="tab" onclick="openTab('powers', this)">Powers & Tech</button>
-      <button class="tab" onclick="openTab('timeline', this)">MCU Timeline</button>
-      <button class="tab" onclick="openTab('allies', this)">Rivals & Cast</button>
-    </div>
-
-    <!-- TAB 1: OVERVIEW -->
-    <section id="overview" class="panel active">
-      <div class="grid">
-        <div class="card">
-          <h3>Identity</h3>
-          <ul>
-            <li><strong>Real Name:</strong> Victor von Doom</li>
-            <li><strong>Title:</strong> Monarch of Latveria</li>
-            <li><strong>Home Reality:</strong> Earth-828 (retro-futuristic)</li>
-            <li><strong>MCU Actor:</strong> Robert Downey Jr.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Not a Tony Stark Variant</h3>
-          <p>
-            Marvel Studios producer Kevin Feige confirmed Doom is <strong>not</strong> an alternate-universe Tony Stark. Playing both characters lets Robert Downey Jr. portray a distinct, ruthless mastermind while creating an emotional shock for Thor, Steve Rogers, and anyone who knew Iron Man.
-          </p>
-        </div>
-        <div class="card">
-          <h3>Core Motivation</h3>
-          <p>
-            Directors Anthony and Joe Russo describe Doom as Gothic, ego-driven, and shaped by deep personal trauma—turning to dark magic and grand schemes out of contempt for the broken multiverse.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: POWERS & TECH -->
-    <section id="powers" class="panel">
-      <div class="card" style="margin-bottom: 12px;">
-        <h3>Threat Matrix</h3>
-        <div class="stat-row">
-          <div class="stat-head"><span>SCIENTIFIC GENIUS</span><span>99%</span></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:99%"></div></div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-head"><span>MYSTIC SORCERY</span><span>95%</span></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:95%"></div></div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-head"><span>ARMOR & ROBOTICS</span><span>94%</span></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:94%"></div></div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-head"><span>STRATEGIC MANIPULATION</span><span>98%</span></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:98%"></div></div>
-        </div>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>Science & Arsenal</h3>
-          <p>Master of robotics, dimensional engineering, time travel, and energy weapons—built into his iconic iron mask and titanium armor.</p>
-        </div>
-        <div class="card">
-          <h3>Dark Magic</h3>
-          <p>Commands powerful mystic spells and occult knowledge, putting him on par with Earth's elite sorcerers alongside his tech.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: MCU TIMELINE -->
-    <section id="timeline" class="panel">
-      <div class="card">
-        <div class="tl-item">
-          <div class="tl-year">JULY 2024 — SDCC ANNOUNCEMENT</div>
-          <div class="tl-title">Multiverse Saga Rewritten</div>
-          <div class="tl-desc">Marvel Studios pivots from <em>The Kang Dynasty</em> and announces <em>Avengers: Doomsday</em> starring Robert Downey Jr. as Doctor Doom.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">2025 — FIRST APPEARANCE</div>
-          <div class="tl-title">The Fantastic Four: First Steps</div>
-          <div class="tl-desc">Introduces the retro-futuristic Earth-828 and gives fans a brief first glimpse of Doom alongside Reed Richards' universe.</div>
-        </div>
-        <div class="tl-item spoiler-content">
-          <div class="tl-year">DEC 2026 — AVENGERS: DOOMSDAY</div>
-          <div class="tl-title">The Three-Universe Collision</div>
-          <div class="tl-desc">As incursions narrow the multiverse down to Earth-616 (Avengers), Earth-828 (Fantastic Four), and Earth-10005 (X-Men), Doom manipulates the plasma cannons, destroys realities, captures heroes in Latveria, and builds a new world from the remnants.</div>
-        </div>
-        <div class="tl-item" style="padding-bottom:0;">
-          <div class="tl-year">DEC 17, 2027 — UPCOMING</div>
-          <div class="tl-title">Avengers: Secret Wars</div>
-          <div class="tl-desc">The direct sequel and finale to the Multiverse Saga following the fallout of Doom's new reality.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: RIVALS & CAST -->
-    <section id="allies" class="panel">
-      <div class="grid">
-        <div class="card">
-          <h3>Reed Richards (Pedro Pascal)</h3>
-          <p>Doom's estranged university friend turned bitter intellectual rival on Earth-828—science for hope vs. science for absolute power.</p>
-        </div>
-        <div class="card">
-          <h3>Thor & Steve Rogers</h3>
-          <p>Played by Chris Hemsworth and Chris Evans. Both face the unsettling reality of fighting a deadly foe wearing Tony Stark's face.</p>
-        </div>
-        <div class="card">
-          <h3>Three-World Clash</h3>
-          <ul>
-            <li><strong>Avengers:</strong> Sam Wilson, Thor, Scott Lang</li>
-            <li><strong>New Avengers:</strong> Yelena Belova, Bucky, Sentry</li>
-            <li><strong>X-Men:</strong> Professor X, Magneto, Cyclops</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
+  </div>
 
   <script>
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
+    const content = {
+      overview: {
+        title: 'Victor von Doom',
+        html: `
+          <p><strong>MCU Actor:</strong> Robert Downey Jr. — portraying a distinct, ruthless mastermind rather than a simple Tony Stark variant, creating an emotional shock for Thor, Steve Rogers, and Earth-616's heroes.</p>
+          <p><strong>Status (Dec 2026):</strong> Sovereign of Latveria and central threat of <em>Avengers: Doomsday</em> (2026) and <em>Avengers: Secret Wars</em> (December 17, 2027).</p>
+          <p style="color:#d4af37; font-style:italic; border-left:2px solid #d4af37; padding-left:12px;">“All of you have lived stolen lives, now you must give them back.”</p>
+        `
+      },
+      allies: {
+        title: 'Allies & Rivals',
+        html: `
+          <ul>
+            <li><strong>Reed Richards (Pedro Pascal):</strong> Doom's estranged university friend turned bitter intellectual rival on Earth-828.</li>
+            <li><strong>Thor & Steve Rogers:</strong> Forced to confront a deadly foe wearing Tony Stark's face.</li>
+            <li><strong>Three-World Clash:</strong> Avengers, New Avengers, and X-Men colliding across realities.</li>
+          </ul>
+        `
+      },
+      powers: {
+        title: 'Powers & Arsenal',
+        html: `
+          <div class="stat-row"><div class="stat-meta"><span>SCIENTIFIC GENIUS</span><span>99%</span></div><div class="bar"><div class="fill" style="width:99%"></div></div></div>
+          <div class="stat-row"><div class="stat-meta"><span>MYSTIC SORCERY</span><span>95%</span></div><div class="bar"><div class="fill" style="width:95%"></div></div></div>
+          <div class="stat-row"><div class="stat-meta"><span>TITANIUM ARMOR & TECH</span><span>94%</span></div><div class="bar"><div class="fill" style="width:94%"></div></div></div>
+          <div class="stat-row"><div class="stat-meta"><span>STRATEGIC MANIPULATION</span><span>98%</span></div><div class="bar"><div class="fill" style="width:98%"></div></div></div>
+          <p style="margin-top:14px;">Combines robotics, dimensional engineering, and dark sorcery inside his iron mask and emerald cloak.</p>
+        `
+      },
+      story: {
+        title: 'Back Story & Timeline',
+        html: `
+          <ul>
+            <li><strong>July 2024:</strong> Announced at San Diego Comic-Con as the centerpiece of the Multiverse Saga.</li>
+            <li><strong>2025 — First Steps:</strong> Earth-828 introduces Reed Richards and Doom's universe.</li>
+            <li><strong>Dec 2026 — Doomsday:</strong> Incursions collide Earth-616, Earth-828, and Earth-10005 as Doom reshapes reality.</li>
+            <li><strong>Dec 17, 2027 — Secret Wars:</strong> The direct continuation and finale of the Multiverse Saga.</li>
+          </ul>
+        `
+      }
+    };
+
+    function toggleMenu() {
+      document.getElementById('menuDrawer').classList.toggle('open');
     }
 
-    function toggleSpoilers() {
-      const btn = document.getElementById('spoilerToggle');
-      const items = document.querySelectorAll('.spoiler-content');
-      const hiding = btn.textContent === 'HIDE SPOILERS';
-      items.forEach(el => el.classList.toggle('blurred', hiding));
-      btn.textContent = hiding ? 'SHOW SPOILERS' : 'HIDE SPOILERS';
+    function openDrawer(key) {
+      document.getElementById('drawerTitle').textContent = content[key].title;
+      document.getElementById('drawerBody').innerHTML = content[key].html;
+      document.getElementById('infoDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('infoDrawer').classList.remove('open');
     }
   </script>
 </body>
