@@ -421,11 +421,20 @@
     @media (min-width: 640px) {
       .modal-bg { align-items: center; }
     }
-        .folder-pill {
+            .folder-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .folder-edit {
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.22);
