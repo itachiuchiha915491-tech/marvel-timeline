@@ -421,6 +421,48 @@
     @media (min-width: 640px) {
       .modal-bg { align-items: center; }
     }
+        .folder-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .folder-edit {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .card {
+      position: relative;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.35);
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 4;
+    }
+    .fav-btn.saved {
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.55);
+      background: rgba(250, 204, 21, 0.16);
+    }
+
   </style>
 </head>
 <body>
@@ -466,6 +508,9 @@
       <button class="chip" data-filter="alive">Alive</button>
       <button class="chip" data-filter="fallen">Fallen</button>
     <button class="chip" data-filter="featured">🎀</button>
+         <button type="button" class="chip folder-pill" data-filter="folder" id="folderBtn">📁 <span id="folderLabel">My List</span> (<span id="folderCount">0</span>)</button>
+      <button type="button" class="folder-edit" id="renameFolderBtn" title="Rename folder">✎</button>
+
     </div>
 
     <div id="grid" class="grid"></div>
@@ -619,7 +664,9 @@ const FEATURED_SET = new Set([
               .filter(c => {
         if (currentFilter === 'all') return true;
         if (currentFilter === 'featured') return FEATURED_SET.has(c.name);
-        return c.status === currentFilter;
+            if (currentFilter === 'folder') return savedFavs.has(c.name);
+
+                return c.status === currentFilter;
       })
 
         .filter(c => c.name.toLowerCase().includes(q) || c.real.toLowerCase().includes(q))
@@ -635,6 +682,12 @@ const FEATURED_SET = new Set([
             openModal(c);
           }
         };
+        const fav = document.createElement('button');
+        fav.type = 'button';
+        fav.className = 'fav-btn' + (savedFavs.has(c.name) ? ' saved' : '');
+        fav.textContent = savedFavs.has(c.name) ? '★' : '☆';
+        fav.onclick = (e) => toggleFav(c.name, e);
+        el.appendChild(fav);
 
           grid.appendChild(el);
         });
@@ -664,6 +717,42 @@ const FEATURED_SET = new Set([
 
     search.addEventListener('input', render);
     updateStats();
+      const FOLDER_KEY = 'mcu_custom_folder_items';
+    const FOLDER_NAME_KEY = 'mcu_custom_folder_name';
+    let savedFavs = new Set(JSON.parse(localStorage.getItem(FOLDER_KEY) || '[]'));
+    let folderName = localStorage.getItem(FOLDER_NAME_KEY) || 'My List';
+
+    const folderLabel = document.getElementById('folderLabel');
+    const folderCount = document.getElementById('folderCount');
+    const renameFolderBtn = document.getElementById('renameFolderBtn');
+
+    function updateFolderUI() {
+      if (folderLabel) folderLabel.textContent = folderName;
+      if (folderCount) folderCount.textContent = savedFavs.size;
+    }
+
+    function toggleFav(charName, e) {
+      e.stopPropagation();
+      e.preventDefault();
+      if (savedFavs.has(charName)) savedFavs.delete(charName);
+      else savedFavs.add(charName);
+      localStorage.setItem(FOLDER_KEY, JSON.stringify([...savedFavs]));
+      updateFolderUI();
+      render();
+    }
+
+    if (renameFolderBtn) {
+      renameFolderBtn.onclick = () => {
+        const next = prompt('Name your custom folder:', folderName);
+        if (next && next.trim()) {
+          folderName = next.trim().slice(0, 18);
+          localStorage.setItem(FOLDER_NAME_KEY, folderName);
+          updateFolderUI();
+        }
+      };
+    }
+    updateFolderUI();
+
     render();
   </script>
 </body>
