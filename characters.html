@@ -465,6 +465,7 @@
       <button class="chip active" data-filter="all">All</button>
       <button class="chip" data-filter="alive">Alive</button>
       <button class="chip" data-filter="fallen">Fallen</button>
+    <button class="chip" data-filter="featured">🎀</button>
     </div>
 
     <div id="grid" class="grid"></div>
@@ -595,7 +596,13 @@
     const grid = document.getElementById('grid');
     const search = document.getElementById('search');
     let currentFilter = 'all';
+const FEATURED_SET = new Set([
+  "Iron Man", "Thor", "Loki", "Spider-Man", "Black Widow", "Captain America",
+  "Ant-Man", "Hulk", "Black Panther", "Moon Knight", "Doctor Strange",
+  "Scarlet Witch", "Star-Lord", "Ultron", "Vision", "Hawkeye", "Daredevil", "Nick Fury"
+]);
 
+  
     function updateStats() {
       const alive = CHARACTERS.filter(c => c.status === 'alive').length;
       const fallen = CHARACTERS.filter(c => c.status === 'fallen').length;
@@ -609,13 +616,26 @@
       const q = search.value.toLowerCase();
       grid.innerHTML = '';
       CHARACTERS
-        .filter(c => currentFilter === 'all' || c.status === currentFilter)
+              .filter(c => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'featured') return FEATURED_SET.has(c.name);
+        return c.status === currentFilter;
+      })
+
         .filter(c => c.name.toLowerCase().includes(q) || c.real.toLowerCase().includes(q))
         .forEach(c => {
           const el = document.createElement('div');
           el.className = 'card';
           el.innerHTML = `<span class="badge ${c.status}">${c.status}</span><h3>${c.name}</h3><p>${c.real}</p>`;
-          el.onclick = () => openModal(c);
+                  el.onclick = () => {
+          if (FEATURED_SET.has(c.name)) {
+            const slug = c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            window.location.href = `dossier.html?c=${encodeURIComponent(slug)}`;
+          } else {
+            openModal(c);
+          }
+        };
+
           grid.appendChild(el);
         });
     }
