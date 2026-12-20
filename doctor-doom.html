@@ -353,6 +353,26 @@
         border-bottom: 1px solid var(--green-dim);
       }
     }
+    .sound-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 14, 12, 0.65);
+  color: rgba(255, 255, 255, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: all 0.25s ease;
+}
+.sound-btn:active { transform: scale(0.92); }
+.sound-btn.playing {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.6);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
+}
   </style>
 </head>
 <body>
@@ -365,7 +385,22 @@
         <span class="brand-mark">MARVEL</span>
         <span>DOSSIER</span>
       </a>
+          <div style="display:flex; align-items:center;">
+      <audio id="doomAudio" src="doom-theme.mp3" loop preload="auto"></audio>
+      <button id="musicToggle" class="sound-btn" type="button" aria-label="Toggle music">
+        <svg id="iconOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="iconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
       <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">≡</button>
+       </div>
     </header>
 
     <nav class="menu-drawer" id="menuDrawer">
@@ -500,6 +535,24 @@
     function closeDrawer() {
       document.getElementById('infoDrawer').classList.remove('open');
     }
+    const doomAudio = document.getElementById('doomAudio');
+const musicToggle = document.getElementById('musicToggle');
+const iconOff = document.getElementById('iconOff');
+const iconOn = document.getElementById('iconOn');
+
+musicToggle.addEventListener('click', () => {
+  if (doomAudio.paused) {
+    doomAudio.play();
+    musicToggle.classList.add('playing');
+    iconOff.style.display = 'none';
+    iconOn.style.display = 'block';
+  } else {
+    doomAudio.pause();
+    musicToggle.classList.remove('playing');
+    iconOff.style.display = 'block';
+    iconOn.style.display = 'none';
+  }
+});
   </script>
 </body>
 </html>
