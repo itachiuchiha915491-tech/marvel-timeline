@@ -131,6 +131,18 @@
       line-height: 1.62;
       color: rgba(245,247,250,.92);
     }
+    .quote-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #fff;
+    }
 
     .grid {
       display: grid;
@@ -204,7 +216,9 @@
       <h1 id="dName">Loading...</h1>
       <div class="real" id="dReal"></div>
       <p class="summary" id="dStory"></p>
+          <blockquote class="quote-box" id="dQuote"></blockquote>
     </section>
+
 
     <div class="grid">
       <section class="card">
@@ -356,7 +370,35 @@
     const params = new URLSearchParams(window.location.search);
     const id = params.get('c') || 'loki';
     const d = DOSSIERS[id] || DOSSIERS['loki'];
+    const QUOTES = {
+      "iron-man": "“I am Iron Man.”",
+      "thor": "“Bring me Thanos!”",
+      "loki": "“I know what I want. I know what kind of god I need to be. For you. For all of us.”",
+      "spider-man": "“With great power, there must also come great responsibility.”",
+      "black-widow": "“I'm done running from my past.”",
+      "captain-america": "“I can do this all day.”",
+      "ant-man": "“Does anyone have any orange slices?”",
+      "hulk": "“That's my secret, Cap: I'm always angry.”",
+      "black-panther": "“In times of crisis, the wise build bridges while the foolish build barriers.”",
+      "moon-knight": "“Embrace the chaos.”",
+      "doctor-strange": "“We're in the endgame now.”",
+      "scarlet-witch": "“You took everything from me.”",
+      "star-lord": "“We're the Guardians of the Galaxy, bitch.”",
+      "ultron": "“I had strings, but now I'm free.”",
+      "vision": "“A thing isn't beautiful because it lasts.”",
+      "hawkeye": "“The city is flying, we're fighting an army of robots, and I have a bow and arrow.”",
+      "daredevil": "“I'm a really good lawyer.”",
+      "nick-fury": "“There was an idea... to bring together a group of remarkable people.”"
+    };
 
+    const qEl = document.getElementById('dQuote');
+    if (QUOTES[id]) {
+      qEl.textContent = QUOTES[id];
+    } else {
+      qEl.style.display = 'none';
+    }
+
+    
     document.documentElement.style.setProperty('--accent', d.color);
     document.documentElement.style.setProperty('--accent-soft', d.color + '26');
     document.documentElement.style.setProperty('--accent-border', d.color + '5c');
