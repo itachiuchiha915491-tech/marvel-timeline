@@ -447,6 +447,16 @@
       font-size: 12px;
       cursor: pointer;
     }
+        .surprise-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-color: rgba(255, 215, 0, 0.35);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(168, 85, 247, 0.18));
+    }
+    .surprise-btn:active {
+      transform: scale(0.95);
+    }
+
     .card {
       position: relative;
     }
@@ -519,7 +529,9 @@
     <button class="chip" data-filter="featured">🎀</button>
          <button type="button" class="chip folder-pill" data-filter="folder" id="folderBtn">📁 <span id="folderLabel">My List</span> (<span id="folderCount">0</span>)</button>
       <button type="button" class="folder-edit" id="renameFolderBtn" title="Rename folder">✎</button>
+      <button type="button" class="chip surprise-btn" id="surpriseBtn">🎲 Surprise</button>
 
+      
     </div>
 
     <div id="grid" class="grid"></div>
@@ -763,6 +775,24 @@ const FEATURED_SET = new Set([
     updateFolderUI();
 
     render();
+      const surpriseBtn = document.getElementById('surpriseBtn');
+    if (surpriseBtn) {
+      surpriseBtn.addEventListener('click', () => {
+        const pool = currentFilter === 'folder' && savedFavs.size > 0
+          ? CHARACTERS.filter(c => savedFavs.has(c.name))
+          : CHARACTERS;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (!pick) return;
+
+        if (FEATURED_SET.has(pick.name)) {
+          const slug = pick.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          window.location.href = `dossier.html?c=${slug}`;
+        } else {
+          openModal(pick);
+        }
+      });
+    }
+
   </script>
 </body>
 </html>
