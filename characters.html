@@ -481,25 +481,151 @@
       border-color: rgba(250, 204, 21, 0.55);
       background: rgba(250, 204, 21, 0.16);
     }
+    /* Marvel-style Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      height: 54px;
+      padding: 0 12px;
+      background: #151515;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 16px;
+    }
+    .mcu-box {
+      background: #e62429;
+      color: #fff;
+      padding: 2px 7px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Full-Screen Dashboard Drawer */
+    .dash-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: #111;
+      color: #fff;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 20px 28px;
+    }
+    .dash-drawer.open {
+      transform: translateX(0);
+    }
+    .dash-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dash-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .dash-menu {
+      display: flex;
+      flex-direction: column;
+      margin-top: 8px;
+    }
+    .dash-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      background: none;
+      border: none;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 16px 4px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .dash-item:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .dash-arrow {
+      color: #e62429;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1;
+    }
 
   </style>
 </head>
 <body>
   <div class="ambient"></div>
+  <header class="top-bar">
+    <button type="button" class="icon-btn" id="dashOpenBtn" aria-label="Open Dashboard">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
 
-  <div class="nav-wrap">
-    <header class="bar">
-      <a class="brand" href="index.html">
-        <span class="brand-dot">MCU</span>
-        <span>TIMELINE</span>
-      </a>
-      <nav>
-        <a href="index.html">Timeline</a>
-        <a href="characters.html" class="active">Characters</a>
-        <a href="doctor-doom.html">Doom</a>
-      </nav>
-    </header>
-  </div>
+    <a href="index.html" class="brand-logo">
+      <span class="mcu-box">MCU</span>
+      <span class="mcu-text">TIMELINE</span>
+    </a>
+
+    <button type="button" class="icon-btn" id="quickSearchBtn" aria-label="Search">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+  </header>
+
+  <aside class="dash-drawer" id="dashDrawer" aria-hidden="true">
+    <div class="dash-header">
+      <button type="button" class="icon-btn" id="dashCloseBtn" aria-label="Close Dashboard">✕</button>
+      <span class="dash-title">DASHBOARD</span>
+    </div>
+
+    <nav class="dash-menu">
+      <a href="index.html" class="dash-item"><span>TIMELINE</span><span class="dash-arrow">›</span></a>
+      <a href="characters.html" class="dash-item"><span>CHARACTERS</span><span class="dash-arrow">›</span></a>
+      <a href="dossier.html?c=doctor-doom" class="dash-item"><span>DOCTOR DOOM</span><span class="dash-arrow">›</span></a>
+      <a href="thanos.html" class="dash-item"><span>THANOS</span><span class="dash-arrow">›</span></a>
+      <button type="button" class="dash-item" id="dashFavsBtn"><span>FAVOURITES</span><span class="dash-arrow">›</span></button>
+      <button type="button" class="dash-item" id="dashSurpriseBtn"><span>SURPRISE PICK</span><span class="dash-arrow">›</span></button>
+    </nav>
+  </aside>
 
   <main class="wrap">
     <section class="hero-card">
@@ -790,6 +916,47 @@ const FEATURED_SET = new Set([
         } else {
           openModal(pick);
         }
+      });
+    }
+    const dashDrawer = document.getElementById('dashDrawer');
+    const dashOpenBtn = document.getElementById('dashOpenBtn');
+    const dashCloseBtn = document.getElementById('dashCloseBtn');
+    const quickSearchBtn = document.getElementById('quickSearchBtn');
+    const dashFavsBtn = document.getElementById('dashFavsBtn');
+    const dashSurpriseBtn = document.getElementById('dashSurpriseBtn');
+
+    function setDash(open) {
+      if (!dashDrawer) return;
+      dashDrawer.classList.toggle('open', open);
+      dashDrawer.setAttribute('aria-hidden', String(!open));
+    }
+
+    if (dashOpenBtn) dashOpenBtn.addEventListener('click', () => setDash(true));
+    if (dashCloseBtn) dashCloseBtn.addEventListener('click', () => setDash(false));
+
+    if (quickSearchBtn) {
+      quickSearchBtn.addEventListener('click', () => {
+        const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search"]');
+        if (searchInput) {
+          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => searchInput.focus(), 250);
+        }
+      });
+    }
+
+    if (dashFavsBtn) {
+      dashFavsBtn.addEventListener('click', () => {
+        setDash(false);
+        const fb = document.getElementById('folderBtn');
+        if (fb) fb.click();
+      });
+    }
+
+    if (dashSurpriseBtn) {
+      dashSurpriseBtn.addEventListener('click', () => {
+        setDash(false);
+        const sb = document.getElementById('surpriseBtn');
+        if (sb) sb.click();
       });
     }
 
