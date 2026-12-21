@@ -202,6 +202,7 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 @media(max-width:380px){nav a,nav button{padding:8px 4px;font-size:10px}.brand{font-size:13px}.share{width:34px}}
 /* ===== Marvel.com Mobile Nav & Top Bar ===== */
+/* ===== Marvel.com Mobile Nav & Top Bar ===== */
 .top-bar {
   position: sticky;
   top: 0;
@@ -209,11 +210,10 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  background: #151515;
+  padding: 0 14px;
+  background: #202020;
   color: #ffffff;
-  border-bottom: 1px solid #202020;
-  font-family: "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
+  border-bottom: 1px solid #393939;
   height: 52px;
   box-sizing: border-box;
 }
@@ -221,25 +221,30 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
   background: none;
   border: none;
   color: #ffffff;
-  font-size: 22px;
   cursor: pointer;
-  padding: 6px;
+  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
 }
 .top-bar-brand {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e62429;
+  color: #ffffff;
   font-family: "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
   font-weight: 900;
-  letter-spacing: 1px;
-  font-size: 16px;
-  color: #ffffff;
+  font-size: 28px;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  padding: 0 14px;
   text-transform: uppercase;
+  text-decoration: none;
 }
-.top-bar-brand span {
-  color: #e62429;
-}
+
 .dash-drawer {
   position: fixed;
   inset: 0;
@@ -315,10 +320,24 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
 </head>
 <body>
 <header class="top-bar">
-  <button type="button" id="dashOpenBtn" class="top-bar-btn" aria-label="Open menu">☰</button>
-  <div class="top-bar-brand">MCU <span>TIMELINE</span></div>
-  <button type="button" id="quickSearchBtn" class="top-bar-btn" aria-label="Search">🔍</button>
+  <button type="button" id="dashOpenBtn" class="top-bar-btn" aria-label="Open menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+
+  <a href="#top" class="top-bar-brand">MCU</a>
+
+  <button type="button" id="quickSearchBtn" class="top-bar-btn" aria-label="Search">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"></circle>
+      <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+    </svg>
+  </button>
 </header>
+
 
 <aside id="dashDrawer" class="dash-drawer" aria-hidden="true">
   <div class="dash-header">
