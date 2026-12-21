@@ -201,7 +201,7 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
 @media(min-width:1000px){.grid{grid-template-columns:repeat(6,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 @media(max-width:380px){nav a,nav button{padding:8px 4px;font-size:10px}.brand{font-size:13px}.share{width:34px}}
-/* ===== New Dark Top Bar & Full-Screen Dashboard Drawer ===== */
+/* ===== Marvel.com Mobile Nav & Top Bar ===== */
 .top-bar {
   position: sticky;
   top: 0;
@@ -210,9 +210,12 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background: #0d0d0f;
+  background: #151515;
   color: #ffffff;
-  border-bottom: 1px solid #232329;
+  border-bottom: 1px solid #202020;
+  font-family: "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
+  height: 52px;
+  box-sizing: border-box;
 }
 .top-bar-btn {
   background: none;
@@ -220,28 +223,35 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
   color: #ffffff;
   font-size: 22px;
   cursor: pointer;
-  padding: 4px 8px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
 }
 .top-bar-brand {
-  text-align: center;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  font-family: "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 900;
+  letter-spacing: 1px;
   font-size: 16px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.top-bar-brand span {
   color: #e62429;
 }
 .dash-drawer {
   position: fixed;
   inset: 0;
-  z-index: 2000;
-  background: #0a0a0c;
+  z-index: 999999;
+  background: #151515;
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  padding: 20px;
   transform: translateX(-100%);
-  transition: transform 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   overflow-y: auto;
+  font-family: "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
 }
 .dash-drawer.open {
   transform: translateX(0);
@@ -249,15 +259,10 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
 .dash-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #232329;
-  padding-bottom: 14px;
-  margin-bottom: 20px;
-}
-.dash-title {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  height: 52px;
+  box-sizing: border-box;
 }
 .dash-close {
   background: none;
@@ -265,22 +270,29 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
   color: #ffffff;
   font-size: 24px;
   cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: auto;
 }
 .dash-links {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  padding: 8px 0;
 }
 .dash-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 4px;
+  padding: 16px 20px;
   color: #ffffff;
   text-decoration: none;
-  font-size: 16px;
-  font-weight: 600;
-  border-bottom: 1px solid #1b1b20;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   background: none;
   border-left: none;
   border-right: none;
@@ -288,10 +300,18 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
   width: 100%;
   text-align: left;
   cursor: pointer;
+  box-sizing: border-box;
+  font-family: "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
+  transition: background 0.15s ease;
+}
+.dash-link:active {
+  background: rgba(255, 255, 255, 0.03);
 }
 .dash-arrow {
   color: #e62429;
   font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
 }
 
 </style>
@@ -299,28 +319,48 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
 <body>
 <header class="top-bar">
   <button type="button" id="dashOpenBtn" class="top-bar-btn" aria-label="Open menu">☰</button>
-  <div class="top-bar-brand">MCU TIMELINE</div>
+  <div class="top-bar-brand">MCU <span>TIMELINE</span></div>
   <button type="button" id="quickSearchBtn" class="top-bar-btn" aria-label="Search">🔍</button>
 </header>
 
 <aside id="dashDrawer" class="dash-drawer" aria-hidden="true">
   <div class="dash-header">
-    <span class="dash-title">DASHBOARD</span>
     <button type="button" id="dashCloseBtn" class="dash-close" aria-label="Close menu">✕</button>
   </div>
   <nav class="dash-links">
-    <a href="#top" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')"><span>TIMELINE</span><span class="dash-arrow">›</span></a>
-    <a href="characters.html" class="dash-link"><span>CHARACTERS</span><span class="dash-arrow">›</span></a>
-    <a href="#gauntlet-sec" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')"><span>The Infinity Gauntlet</span><span class="dash-arrow">›</span></a>
-    <a href="#held" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')"><span>Who held what</span><span class="dash-arrow">›</span></a>
-    <a href="#order" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')"><span>The order Thanos got them</span><span class="dash-arrow">›</span></a>
-    <a href="#watch-order" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')"><span>Watch order</span><span class="dash-arrow">›</span></a>
-    <a href="doctor-doom.html" class="dash-link"><span>Victor Von Doom</span><span class="dash-arrow">›</span></a>
-    <a href="thanos.html" class="dash-link"><span>Thanos</span><span class="dash-arrow">›</span></a>
-    <button type="button" id="dashShopBtn" class="dash-link"><span>SHOP</span><span class="dash-arrow">›</span></button>
-    <button type="button" id="dashShareBtn" class="dash-link"><span>SHARE</span><span class="dash-arrow">›</span></button>
+    <a href="#top" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+      <span>TIMELINE</span><span class="dash-arrow">›</span>
+    </a>
+    <a href="characters.html" class="dash-link">
+      <span>CHARACTERS</span><span class="dash-arrow">›</span>
+    </a>
+    <a href="#gauntlet-sec" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+      <span>THE INFINITY GAUNTLET</span><span class="dash-arrow">›</span>
+    </a>
+    <a href="#held" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+      <span>WHO HELD WHAT</span><span class="dash-arrow">›</span>
+    </a>
+    <a href="#order" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+      <span>THE ORDER THANOS GOT THEM</span><span class="dash-arrow">›</span>
+    </a>
+    <a href="#watch-order" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+      <span>WATCH ORDER</span><span class="dash-arrow">›</span>
+    </a>
+    <a href="doctor-doom.html" class="dash-link">
+      <span>VICTOR VON DOOM</span><span class="dash-arrow">›</span>
+    </a>
+    <a href="thanos.html" class="dash-link">
+      <span>THANOS</span><span class="dash-arrow">›</span>
+    </a>
+    <button type="button" id="dashShopBtn" class="dash-link">
+      <span>SHOP</span><span class="dash-arrow">›</span>
+    </button>
+    <button type="button" id="dashShareBtn" class="dash-link">
+      <span>SHARE</span><span class="dash-arrow">›</span>
+    </button>
   </nav>
 </aside>
+
 
 
 <main class="wrap" id="top">
