@@ -305,7 +305,7 @@
 
   <script>
     (function () {
-      const groups = [
+            const groups = [
         {
           name: 'Avengers',
           badge: 'MOVIES',
@@ -313,9 +313,18 @@
           desc: 'Earth’s Mightiest Heroes assembled across the Infinity Saga and Multiverse Saga.',
           members: 'Captain America, Iron Man, Thor, Hulk, Black Widow, Hawkeye',
           status: 'Active / Reassembling'
+        },
+        {
+          name: 'X-Men',
+          badge: 'COMICS',
+          img: 'x-men.jpg',
+          desc: 'Mutant strike team protecting a world that fears them across timelines.',
+          members: 'Cyclops, Rogue, Wolverine, Psylocke, Mystique, Professor X',
+          status: 'Multiversal'
         }
       ];
 
+      
       const grid = document.getElementById('groupsGrid');
       const menuBtn = document.getElementById('menuBtn');
       const drawer = document.getElementById('drawer');
