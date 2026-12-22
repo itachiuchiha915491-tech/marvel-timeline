@@ -1,1 +1,217 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comics | Marvel Timeline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b0b;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      height: 56px;
+      background: #202020;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid #2e2e2e;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .brand {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e62429;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: -1px;
+      padding: 6px 12px;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+    .hero {
+      border-left: 4px solid #e62429;
+      padding-left: 14px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #e62429;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #b5b5b5;
+    }
+    .section-card {
+      background: #151515;
+      border: 1px solid #2a2a2a;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-stripe {
+      height: 4px;
+      background: #e62429;
+    }
+    .section-body {
+      padding: 20px 18px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #f5b942;
+      background: #231e10;
+      border: 1px solid #4d3c14;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .issue-list {
+      list-style: none;
+    }
+    .issue-list li {
+      padding: 10px 0;
+      border-top: 1px solid #242424;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #d4d4d4;
+    }
+    .issue-list li:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+    .issue-list strong {
+      color: #ffffff;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #e62429;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      margin-top: 24px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      border-top: 1px solid #1e1e1e;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #777777;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="index.html" class="back-link">&larr; Back</a>
+    <a href="index.html" class="brand">MARVEL</a>
+    <span></span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Comics Guide</div>
+      <h1>Secret Wars Reading Order</h1>
+      <p class="subtitle">The essential issues behind Battleworld, God Emperor Doom, and the Multiverse collapse.</p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-stripe"></div>
+      <div class="section-body">
+        <span class="tag">Optional Lead-In</span>
+        <h2>Time Runs Out</h2>
+        <ul class="issue-list">
+          <li><strong>Avengers (2012) #35–44 &amp; New Avengers (2013) #24–33:</strong> Shows the Incursions, how Earth-616 and Earth-1610 collide, and sets up Doctor Doom and Molecule Man.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-stripe"></div>
+      <div class="section-body">
+        <span class="tag">Core Event • 2015–2016</span>
+        <h2>Secret Wars (Jonathan Hickman)</h2>
+        <ul class="issue-list">
+          <li><strong>Secret Wars #0:</strong> Free Comic Book Day prelude.</li>
+          <li><strong>Secret Wars #1:</strong> The final Incursion destroys both Earths.</li>
+          <li><strong>Secret Wars #2:</strong> Welcome to Battleworld and God Emperor Doom's rule.</li>
+          <li><strong>Secret Wars #3:</strong> Survivors from Earth-616 and Earth-1610 emerge from the life rafts.</li>
+          <li><strong>Secret Wars #4:</strong> Sheriff Strange steps in; the heroes clash with Doom.</li>
+          <li><strong>Secret Wars #5:</strong> Origin of how Doom and Molecule Man stole the Beyonders' power.</li>
+          <li><strong>Secret Wars #6–8:</strong> The rebellion across Battleworld and the fall of Doomstadt.</li>
+          <li><strong>Secret Wars #9:</strong> Final duel between Reed Richards and Victor von Doom; the Multiverse is rebuilt.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-stripe"></div>
+      <div class="section-body">
+        <span class="tag">Classic Origin • 1984–1985</span>
+        <h2>Marvel Super Heroes Secret Wars</h2>
+        <ul class="issue-list">
+          <li><strong>Issues #1–12:</strong> Read in order for the original Battleworld, Spider-Man's black suit (Venom), and Doctor Doom's first attempt to steal the Beyonder's power.</li>
+        </ul>
+      </div>
+    </section>
+
+    <a href="index.html" class="btn">Return to Timeline</a>
+  </main>
+
+  <footer>MCU Timeline &bull; Comics Archive</footer>
+</body>
+</html>
