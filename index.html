@@ -421,6 +421,44 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
   color: #888888;
   font-size: 14px;
 }
+/* ===== Drawer Sub-Menu ===== */
+.dash-submenu {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0b;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+.dash-submenu.open {
+  transform: translateX(0);
+}
+.dash-sub-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  background: #0b0b0b;
+  border: none;
+  border-bottom: 1px solid #222222;
+  color: #ffffff;
+  font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 18px 20px;
+  cursor: pointer;
+  text-align: left;
+}
+.dash-sub-chevron {
+  color: #e62429;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 700;
+}
 
 </style>
 </head>
@@ -481,6 +519,24 @@ footer{margin:48px 0 32px;font-family:var(--mono);font-size:11px;border-top:2px 
       <span>SHARE</span><span class="dash-arrow">›</span>
     </button>
   </nav>
+    <div id="dashCharactersSub" class="dash-submenu" aria-hidden="true">
+    <button type="button" id="dashCharactersBack" class="dash-sub-header">
+      <span class="dash-sub-chevron">‹</span>
+      <span>CHARACTERS</span>
+    </button>
+    <nav class="dash-links">
+      <a href="characters.html" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+        <span>ALL CHARACTERS</span>
+      </a>
+      <a href="teams-and-groups.html" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+        <span>TEAMS &amp; GROUPS</span>
+      </a>
+      <a href="earth-series.html" class="dash-link" onclick="document.getElementById('dashDrawer').classList.remove('open')">
+        <span>EARTH SERIES</span>
+      </a>
+    </nav>
+  </div>
+
 </aside>
 <!-- Global Search Overlay -->
 <div id="globalSearch" class="gsearch-overlay" aria-hidden="true">
@@ -918,6 +974,30 @@ window.addEventListener("hashchange",route);route();
     
     document.getElementById('dashShopBtn')?.addEventListener('click', () => { setDash(false); document.getElementById('shop')?.click(); });
     document.getElementById('dashShareBtn')?.addEventListener('click', () => { setDash(false); document.getElementById('share')?.click(); });
+    const dashCharactersBtn = document.getElementById('dashCharactersBtn');
+const dashCharactersSub = document.getElementById('dashCharactersSub');
+const dashCharactersBack = document.getElementById('dashCharactersBack');
+const dashCloseBtn = document.getElementById('dashCloseBtn');
+
+if (dashCharactersBtn && dashCharactersSub) {
+  dashCharactersBtn.addEventListener('click', () => {
+    dashCharactersSub.classList.add('open');
+    dashCharactersSub.setAttribute('aria-hidden', 'false');
+  });
+}
+if (dashCharactersBack && dashCharactersSub) {
+  dashCharactersBack.addEventListener('click', () => {
+    dashCharactersSub.classList.remove('open');
+    dashCharactersSub.setAttribute('aria-hidden', 'true');
+  });
+}
+if (dashCloseBtn && dashCharactersSub) {
+  dashCloseBtn.addEventListener('click', () => {
+    dashCharactersSub.classList.remove('open');
+    dashCharactersSub.setAttribute('aria-hidden', 'true');
+  });
+}
+
   </script>
 <script>
   (function () {
