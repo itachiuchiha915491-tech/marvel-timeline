@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comics | Marvel Timeline</title>
+  <title>Secret Wars Story Viewer | Marvel Timeline</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -50,9 +50,11 @@
     .wrap {
       flex: 1;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 28px 16px 48px;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
     }
     .hero {
       border-left: 4px solid #e62429;
@@ -68,195 +70,179 @@
       margin-bottom: 6px;
     }
     h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
       letter-spacing: 0.4px;
       text-transform: uppercase;
       line-height: 1.15;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .subtitle {
-      font-size: 14px;
-      line-height: 1.55;
+      font-size: 13px;
+      line-height: 1.5;
       color: #b5b5b5;
     }
-    .tracker-box {
+    .viewer-card {
       background: #151515;
       border: 1px solid #2a2a2a;
-      padding: 16px 18px;
-      margin-bottom: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
     }
-    .tracker-top {
+    .card-stripe {
+      height: 5px;
+      background: #e62429;
+    }
+    .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #242424;
+      background: #1a1a1a;
+      gap: 10px;
     }
-    .tracker-count {
-      color: #e62429;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 6px;
-      background: #2b2b2b;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #e62429;
-      transition: width 0.2s ease;
-    }
-    .tracker-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: #888888;
-    }
-    .reset-btn {
-      background: none;
-      border: 1px solid #383838;
-      color: #cccccc;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-    .reset-btn:hover {
-      border-color: #e62429;
-      color: #ffffff;
-    }
-    .section-card {
-      background: #151515;
-      border: 1px solid #2a2a2a;
-      margin-bottom: 20px;
-      overflow: hidden;
-    }
-    .section-stripe {
-      height: 4px;
-      background: #e62429;
-    }
-    .section-body {
-      padding: 20px 18px;
-    }
-    .tag {
-      display: inline-block;
+    .arc-badge {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: #f5b942;
       background: #231e10;
       border: 1px solid #4d3c14;
       padding: 4px 8px;
-      margin-bottom: 10px;
     }
-    h2 {
-      font-size: 18px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-    .issue-list {
-      list-style: none;
-    }
-    .issue-item {
-      border-top: 1px solid #242424;
-    }
-    .issue-item:first-child {
-      border-top: none;
-    }
-    .issue-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 0;
-      cursor: pointer;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #d4d4d4;
-      user-select: none;
-    }
-    .issue-label input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      border: 2px solid #555555;
-      background: #0b0b0b;
-      margin-top: 2px;
-      cursor: pointer;
-      position: relative;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .issue-label input[type="checkbox"]:checked {
-      background: #e62429;
-      border-color: #e62429;
-    }
-    .issue-label input[type="checkbox"]:checked::after {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 1px;
-      width: 5px;
-      height: 10px;
-      border: solid #ffffff;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
-    }
-    .issue-text strong {
-      color: #ffffff;
-    }
-    .issue-label.done .issue-text {
-      color: #777777;
-      text-decoration: line-through;
-    }
-    .issue-label.done .issue-text strong {
-      color: #8a8a8a;
-    }
-    .official-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .link-chip {
-      display: inline-block;
-      background: #202020;
-      border: 1px solid #353535;
-      color: #ffffff;
-      text-decoration: none;
+    .step-counter {
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 8px 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #a0a0a0;
+      white-space: nowrap;
     }
-    .link-chip:hover {
-      border-color: #e62429;
+    .card-body {
+      padding: 22px 20px;
     }
-    .btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: #e62429;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
+    .issue-code {
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
+      color: #e62429;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .story-paragraphs p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #dcdcdc;
+      margin-bottom: 12px;
+    }
+    .beats-box {
+      margin-top: 14px;
+      background: #101010;
+      border: 1px solid #252525;
+      padding: 12px 14px;
+    }
+    .beats-box h3 {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e62429;
+      margin-bottom: 8px;
+    }
+    .beats-box ul {
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #c6c6c6;
+    }
+    .beats-box li {
+      margin-bottom: 4px;
+    }
+    .key-note {
+      margin-top: 14px;
+      background: #0f0f0f;
+      border-left: 3px solid #f5b942;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #c2c2c2;
+    }
+    .key-note strong {
+      color: #f5b942;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .nav-btn {
+      flex: 1;
+      background: #202020;
+      border: 1px solid #353535;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
       padding: 14px 16px;
-      margin-top: 24px;
+      cursor: pointer;
+    }
+    .nav-btn.primary {
+      background: #e62429;
+      border-color: #e62429;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #2c2c2c;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dot.active {
+      background: #e62429;
+      transform: scale(1.2);
+    }
+    .official-box {
+      background: #151515;
+      border: 1px solid #2a2a2a;
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #a0a0a0;
+      text-align: center;
+    }
+    .official-box a {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: underline;
     }
     footer {
       text-align: center;
@@ -278,210 +264,306 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">Comics Guide &bull; Reading Tracker</div>
-      <h1>Secret Wars Reading Order</h1>
-      <p class="subtitle">Track your progress through Jonathan Hickman's <em>Time Runs Out</em> &rarr; <em>Secret Wars (2015)</em> blueprint and the 1984 classic.</p>
+      <div class="eyebrow">Complete Story Companion</div>
+      <h1>Time Runs Out &rarr; Secret Wars</h1>
+      <p class="subtitle">Full chapter-by-chapter story breakdowns of Jonathan Hickman's Multiverse collapse, Battleworld, and the 1984 classic.</p>
     </section>
 
-    <section class="tracker-box" aria-live="polite">
-      <div class="tracker-top">
-        <span>Reading Progress</span>
-        <span class="tracker-count" id="progressText">0 / 16 Completed</span>
+    <section class="viewer-card" aria-live="polite">
+      <div class="card-stripe"></div>
+      <div class="card-header">
+        <span class="arc-badge" id="arcBadge"></span>
+        <span class="step-counter" id="stepCounter"></span>
       </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="tracker-actions">
-        <span>Saved automatically on your device</span>
-        <button type="button" class="reset-btn" id="resetProgressBtn">Reset</button>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <div class="section-stripe"></div>
-      <div class="section-body">
-        <span class="tag">Part 1 &bull; Direct Lead-In (Doomsday Arc)</span>
-        <h2>Time Runs Out</h2>
-        <ul class="issue-list">
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="tro-1" />
-              <span class="issue-text"><strong>Avengers (2012) #35 &amp; New Avengers (2013) #24:</strong> Eight months later—the multiverse is dying and heroes are divided.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="tro-2" />
-              <span class="issue-text"><strong>Avengers #36–38 &amp; New Avengers #25–27:</strong> Incursions escalate while Doctor Doom works in the shadows.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="tro-3" />
-              <span class="issue-text"><strong>Avengers #39–41 &amp; New Avengers #28–30:</strong> The Beyonder threat and Molecule Man's role come into focus.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="tro-4" />
-              <span class="issue-text"><strong>Avengers #42–44 &amp; New Avengers #31–33:</strong> Final countdown before Earth-616 and Earth-1610 collide.</span>
-            </label>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <div class="section-stripe"></div>
-      <div class="section-body">
-        <span class="tag">Part 2 &bull; Core Event (2015–2016)</span>
-        <h2>Secret Wars (Jonathan Hickman)</h2>
-        <ul class="issue-list">
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-0" />
-              <span class="issue-text"><strong>Secret Wars #0:</strong> Free Comic Book Day prelude.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-1" />
-              <span class="issue-text"><strong>Secret Wars #1:</strong> The final Incursion destroys both Earths.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-2" />
-              <span class="issue-text"><strong>Secret Wars #2:</strong> Welcome to Battleworld and God Emperor Doom's rule.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-3" />
-              <span class="issue-text"><strong>Secret Wars #3:</strong> Survivors from Earth-616 and Earth-1610 emerge from the life rafts.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-4" />
-              <span class="issue-text"><strong>Secret Wars #4:</strong> Sheriff Strange steps in; the heroes clash with Doom.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-5" />
-              <span class="issue-text"><strong>Secret Wars #5:</strong> Origin of how Doom and Molecule Man stole the Beyonders' power.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-6" />
-              <span class="issue-text"><strong>Secret Wars #6:</strong> The rebellion spreads across Battleworld.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-7" />
-              <span class="issue-text"><strong>Secret Wars #7:</strong> The assault on Doomstadt begins.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-8" />
-              <span class="issue-text"><strong>Secret Wars #8:</strong> Battleworld falls apart as armies clash at the gates.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw15-9" />
-              <span class="issue-text"><strong>Secret Wars #9:</strong> Final duel between Reed Richards and Victor von Doom; the Multiverse is rebuilt.</span>
-            </label>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <div class="section-stripe"></div>
-      <div class="section-body">
-        <span class="tag">Bonus &bull; Classic Origin (1984–1985)</span>
-        <h2>Marvel Super Heroes Secret Wars</h2>
-        <ul class="issue-list">
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw84-1" />
-              <span class="issue-text"><strong>Issues #1–9:</strong> The Beyonder creates the original Battleworld; Spider-Man discovers the black symbiote suit.</span>
-            </label>
-          </li>
-          <li class="issue-item">
-            <label class="issue-label">
-              <input type="checkbox" data-id="sw84-2" />
-              <span class="issue-text"><strong>Issues #10–12:</strong> Doctor Doom steals the Beyonder's cosmic power for the first time.</span>
-            </label>
-          </li>
-        </ul>
-        <div class="official-links">
-          <a href="https://www.marvelcomicsapp.com/" target="_blank" rel="noopener" class="link-chip">Marvel Comics App &nearr;</a>
-          <a href="https://www.marvel.com/comics/series/19648/secret_wars_(2015_-_2016)" target="_blank" rel="noopener" class="link-chip">Secret Wars (2015) &nearr;</a>
-          <a href="https://www.marvel.com/comics/series/2063/secret_wars_1984_-_1985" target="_blank" rel="noopener" class="link-chip">Secret Wars (1984) &nearr;</a>
+      <div class="card-body">
+        <div class="issue-code" id="issueCode"></div>
+        <h2 class="card-title" id="cardTitle"></h2>
+        <div class="story-paragraphs" id="storyParagraphs"></div>
+        <div class="beats-box">
+          <h3>Major Story Beats</h3>
+          <ul id="beatsList"></ul>
+        </div>
+        <div class="key-note">
+          <strong>Why It Matters</strong>
+          <span id="keyNote"></span>
         </div>
       </div>
     </section>
 
-    <a href="index.html" class="btn">Return to Timeline</a>
+    <div class="controls">
+      <button type="button" class="nav-btn" id="prevBtn">&larr; Previous</button>
+      <button type="button" class="nav-btn primary" id="nextBtn">Next Chapter &rarr;</button>
+    </div>
+
+    <div class="dots" id="dotsContainer" aria-label="Chapter navigation"></div>
+
+    <div class="official-box">
+      Original written recaps only (copyright-safe for GitHub Pages). To read official panels &amp; dialogue, use the
+      <a href="https://www.marvelcomicsapp.com/" target="_blank" rel="noopener">Marvel Comics App</a>.
+    </div>
   </main>
 
-  <footer>MCU Timeline &bull; Comics Archive</footer>
+  <footer>MCU Timeline &bull; Comics Story Archive</footer>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'marvel_timeline_secret_wars_progress_v1';
-      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
-      const progressText = document.getElementById('progressText');
-      const progressFill = document.getElementById('progressFill');
-      const resetBtn = document.getElementById('resetProgressBtn');
+      const chapters = [
+        {
+          arc: 'Part 1 • Time Runs Out',
+          code: 'Avengers #35–38 & New Avengers #24–27',
+          title: 'Eight Months Later',
+          paragraphs: [
+            'Hickman skips eight months ahead into the endgame of the Incursions—catastrophic collisions where two Earths are on a timer to destroy each other. The Avengers are fractured, Steve Rogers is hunting the Illuminati over their past compromises, and Namor has assembled the Cabal to wipe out rival worlds without hesitation.',
+            'Behind the scenes, Doctor Doom is no longer playing small politics. Having studied the mechanics of reality’s decay, he treats the coming collapse as a design problem only he is arrogant enough to solve.'
+          ],
+          beats: [
+            'Steve Rogers and the Illuminati clash over survival ethics.',
+            'Namor’s Cabal obliterates worlds to preserve their own.',
+            'Doom prepares his parallel investigation into the source of the Incursions.'
+          ],
+          note: 'Establishes the ideological fracture that makes a united defense impossible.'
+        },
+        {
+          arc: 'Part 1 • Time Runs Out',
+          code: 'Avengers #39–41 & New Avengers #28–30',
+          title: 'The Great Destroyer',
+          paragraphs: [
+            'The true scale of the crisis comes into focus: the Incursions are not a natural accident, but an engineered collapse orchestrated by the Beyonders. Meanwhile, Doctor Doom and Owen Reece (Molecule Man) execute a quiet, multiversal hunt.',
+            'Because Molecule Man exists as a singular multiversal anchor across realities, killing his variants creates catastrophic chain reactions—weapons Doom intends to detonate against the architects of the end.'
+          ],
+          beats: [
+            'The Beyonders are confirmed as the external force breaking reality.',
+            'Doom and Molecule Man map out their multiversal strike.',
+            'Heroes scramble for answers as time runs out.'
+          ],
+          note: 'Shifts Doom from background villain to the central architect of the endgame.'
+        },
+        {
+          arc: 'Part 1 • Time Runs Out',
+          code: 'Avengers #42–44 & New Avengers #31–33',
+          title: 'The Final Countdown',
+          paragraphs: [
+            'As the last realities burn, Thor, Hyperion, and Starbrand fight a desperate delaying action against the Beyonders. On Earth-616, Reed Richards finishes building survival life rafts while the Ultimate Universe (Earth-1610)—guided by the Maker—moves to invade Earth-616.',
+            'Every faction knows the clock has hit zero. What remains is a race to decide who gets a seat when the lights go out.'
+          ],
+          beats: [
+            'Thor’s crew makes a mythic last stand.',
+            'Reed Richards completes the Earth-616 life rafts.',
+            'Earth-1610’s Cabal forces collide with Earth-616.'
+          ],
+          note: 'Locks the board in place for the final Incursion in Secret Wars #1.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #0',
+          title: 'Prelude to the End',
+          paragraphs: [
+            'The Free Comic Book Day prelude frames the final hours before collision, spotlighting the emotional weight on both sides of the rift as characters confront the probability that tomorrow will not exist.'
+          ],
+          beats: [
+            'Sets the tone for the final Incursion.',
+            'Highlights the stakes for Earth-616 and Earth-1610.'
+          ],
+          note: 'A quick tonal bridge if you want the exact prelude before #1.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #1',
+          title: 'The Multiverse Dies',
+          paragraphs: [
+            'Earth-616 and Earth-1610 slam together in the final Incursion. Amid the chaos, Reed Richards launches the 616 life raft with key survivors, while a separate vessel carries the Cabal.',
+            'No last-minute miracle saves the map: both Earths—and the wider Multiverse—are erased in white.'
+          ],
+          beats: [
+            'Final battle between Earth-616 and Earth-1610.',
+            'Life rafts launch just before total erasure.',
+            'Complete collapse of the classic Multiverse.'
+          ],
+          note: 'One of Marvel’s cleanest hard-reset openings.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #2',
+          title: 'Welcome to Battleworld',
+          paragraphs: [
+            'Eight years later, salvaged fragments of dead realities are fused into Battleworld. At its apex rules God Emperor Doom, backed by his family, a Thor Corps peacekeeping force, and Stephen Strange serving as Sheriff.',
+            'Citizens live under a rigid theology where Doom is savior and creator—and questioning the sky is heresy.'
+          ],
+          beats: [
+            'Introduction of Battleworld’s domain structure.',
+            'God Emperor Doom’s regime and Thor Corps enforcers.',
+            'Sheriff Strange’s uneasy role inside the system.'
+          ],
+          note: 'Turns a multiverse crossover into a dark political fantasy.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #3',
+          title: 'The Survivors Awaken',
+          paragraphs: [
+            'Sheriff Strange unseals the Earth-616 life raft, releasing Reed Richards, Black Panther, Spider-Man, Miles Morales, Captain Marvel, and Jane Foster Thor onto Battleworld.',
+            'They quickly realize the Cabal’s raft also survived—meaning old grudges are about to detonate inside Doom’s backyard.'
+          ],
+          beats: [
+            'Earth-616 survivors step onto Battleworld.',
+            'Miles Morales’ presence bridges 1610 into the new status quo.',
+            'Discovery that the Cabal escaped too.'
+          ],
+          note: 'Reintroduces memory and dissent into a world built on forgetting.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #4',
+          title: 'All the Angels Sing',
+          paragraphs: [
+            'When the survivors and Cabal collide, God Emperor Doom enters the fight personally. Phoenix-host Cyclops falls to Doom’s overwhelming power, proving this is not a normal boss fight.',
+            'To keep the remaining heroes alive, Strange scatters them across Battleworld’s domains—at a fatal personal cost.'
+          ],
+          beats: [
+            'Doom eliminates Cyclops.',
+            'Strange scatters the heroes to buy them time.',
+            'The cost of maintaining Battleworld’s illusion becomes visible.'
+          ],
+          note: 'Establishes the emotional and power ceiling of God Emperor Doom.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #5',
+          title: 'How Doom Saved the World',
+          paragraphs: [
+            'A centerpiece flashback reveals the gamble that built Battleworld: Doom, Strange, and Molecule Man triggered a chain reaction of Molecule Men to destroy the Beyonders and siphon their power.',
+            'Doom’s cruelty is undeniable, yet the flashback forces a hard question: if no one else did it, would anything have survived at all?'
+          ],
+          beats: [
+            'The Molecule Man bomb destroys the Beyonders.',
+            'God Emperor Doom’s power origin is explained.',
+            'Strange’s pact with Doom is fully contextualized.'
+          ],
+          note: 'The thematic core of the entire Hickman saga.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #6–8',
+          title: 'The Fall of Doomstadt',
+          paragraphs: [
+            'Resistance ignites across Battleworld’s domains. Black Panther and Namor recover the Infinity Gauntlet from Strange’s sanctuary, while allies rally for a direct assault on Doomstadt.',
+            'As armies clash at the gates, Reed Richards and the Maker race toward the hidden truth beneath Doom’s monument: Molecule Man.'
+          ],
+          beats: [
+            'Domain rebellions converge on Doomstadt.',
+            'Black Panther and Namor wield the Infinity Gauntlet.',
+            'The race to reach Molecule Man’s chamber.'
+          ],
+          note: 'Escalates from survival drama to full-scale mythological war.'
+        },
+        {
+          arc: 'Part 2 • Secret Wars (2015)',
+          code: 'Secret Wars #9',
+          title: 'The Rebirth of Everything',
+          paragraphs: [
+            'Inside the foundation of Battleworld, Reed Richards and Victor von Doom fight one final time. When pressed on whether he could have done better, Doom admits Reed would have.',
+            'Molecule Man transfers the Beyonders’ power to Reed, who—alongside his family—rebuilds the Multiverse and even heals Doom’s scarred face.'
+          ],
+          beats: [
+            'Final confrontation between Reed Richards and Doom.',
+            'Molecule Man shifts the power to Reed.',
+            'Rebirth of the Multiverse and Miles Morales’ permanent home.'
+          ],
+          note: 'Closes the arc on redemption, family, and a restored Multiverse.'
+        },
+        {
+          arc: 'Bonus • Classic Origin (1984–1985)',
+          code: 'Marvel Super Heroes Secret Wars #1–12',
+          title: 'The Original Battleworld',
+          paragraphs: [
+            'Jim Shooter’s 1984 miniseries invented the Battleworld concept: the Beyonder drops Earth’s heroes and villains onto a patchwork planet to fight.',
+            'It is essential for two lasting legacies: Spider-Man finding the black symbiote suit (Venom) and Doctor Doom’s first attempt to steal cosmic godhood.'
+          ],
+          beats: [
+            'Spider-Man acquires the black suit.',
+            'Doom’s first theft of the Beyonder’s power.',
+            'Blueprint for crossover merchandising and events.'
+          ],
+          note: 'Not required for the 2015 plot, but great historical context.'
+        }
+      ];
 
-      let saved = {};
-      try {
-        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      } catch (e) {
-        saved = {};
-      }
+      let index = 0;
+      const arcBadge = document.getElementById('arcBadge');
+      const stepCounter = document.getElementById('stepCounter');
+      const issueCode = document.getElementById('issueCode');
+      const cardTitle = document.getElementById('cardTitle');
+      const storyParagraphs = document.getElementById('storyParagraphs');
+      const beatsList = document.getElementById('beatsList');
+      const keyNote = document.getElementById('keyNote');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const dotsContainer = document.getElementById('dotsContainer');
 
-      function updateUI() {
-        const total = checkboxes.length;
-        const done = checkboxes.filter((cb) => cb.checked).length;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-        progressText.textContent = `${done} / ${total} Completed`;
-        progressFill.style.width = `${pct}%`;
-        checkboxes.forEach((cb) => {
-          cb.closest('.issue-label')?.classList.toggle('done', cb.checked);
+      function renderDots() {
+        dotsContainer.innerHTML = '';
+        chapters.forEach((_, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dot' + (i === index ? ' active' : '');
+          btn.setAttribute('aria-label', `Go to chapter ${i + 1}`);
+          btn.addEventListener('click', () => {
+            index = i;
+            render();
+          });
+          dotsContainer.appendChild(btn);
         });
       }
 
-      checkboxes.forEach((cb) => {
-        cb.checked = Boolean(saved[cb.dataset.id]);
-        cb.addEventListener('change', () => {
-          saved[cb.dataset.id] = cb.checked;
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-          } catch (e) {}
-          updateUI();
+      function render() {
+        const ch = chapters[index];
+        arcBadge.textContent = ch.arc;
+        stepCounter.textContent = `${index + 1} / ${chapters.length}`;
+        issueCode.textContent = ch.code;
+        cardTitle.textContent = ch.title;
+
+        storyParagraphs.innerHTML = '';
+        ch.paragraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          storyParagraphs.appendChild(p);
         });
+
+        beatsList.innerHTML = '';
+        ch.beats.forEach((beat) => {
+          const li = document.createElement('li');
+          li.textContent = beat;
+          beatsList.appendChild(li);
+        });
+
+        keyNote.textContent = ch.note;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === chapters.length - 1;
+        nextBtn.textContent = index === chapters.length - 1 ? 'End of Arc' : 'Next Chapter →';
+
+        Array.from(dotsContainer.children).forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (index > 0) {
+          index--;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
 
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          saved = {};
-          checkboxes.forEach((cb) => { cb.checked = false; });
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (e) {}
-          updateUI();
-        });
-      }
+      nextBtn.addEventListener('click', () => {
+        if (index < chapters.length - 1) {
+          index++;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
 
-      updateUI();
+      renderDots();
+      render();
     })();
   </script>
 </body>
