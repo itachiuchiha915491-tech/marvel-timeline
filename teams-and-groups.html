@@ -1,1 +1,425 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Featured Groups | Marvel Timeline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #151515;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .top-bar {
+      height: 56px;
+      background: #202020;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .brand {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e62429;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: -1.2px;
+      padding: 6px 12px;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: none;
+      background: #181818;
+      padding: 10px 14px;
+      border-bottom: 1px solid #2e2e2e;
+    }
+    .search-bar.open { display: block; }
+    .search-bar input {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: block;
+      background: #0d0d0d;
+      color: #ffffff;
+      border: 1px solid #3c3c3c;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 40;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 260px;
+      height: 100%;
+      background: #181818;
+      color: #ffffff;
+      padding: 20px 16px;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 12px 8px;
+      border-bottom: 1px solid #2b2b2b;
+    }
+
+    /* Page Body */
+    .wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 14px 56px;
+    }
+    .heading-row {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 24px;
+    }
+    .heading-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -18px;
+      width: 3px;
+      height: 76px;
+      background: #c8c8c8;
+    }
+    .heading-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 3px;
+      height: 26px;
+      background: #e62429;
+    }
+    .heading-row h1 {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #151515;
+      line-height: 1;
+    }
+
+    /* 2-Column Featured Groups Grid */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .group-card {
+      background: #1f2024;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .art-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 3.65;
+      background: #2b2d33;
+      border-bottom: 4px solid #e62429;
+      overflow: hidden;
+    }
+    .art-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .art-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(160deg, #32353d 0%, #191a1f 100%);
+      color: #d6d6d6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px;
+      text-align: center;
+    }
+    .media-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 5px 8px;
+    }
+    .title-block {
+      background: #1f2024;
+      padding: 20px 16px 46px;
+      min-height: 148px;
+    }
+    .title-block h2 {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #171717;
+      color: #ffffff;
+      border-top: 4px solid #e62429;
+      padding: 20px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .close-btn {
+      background: none;
+      border: 1px solid #3c3c3c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .modal p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #d4d4d4;
+      margin-bottom: 12px;
+    }
+    .modal .meta {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #b0b0b0;
+      border-top: 1px solid #2c2c2c;
+      padding-top: 10px;
+    }
+    .modal .meta strong { color: #ffffff; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button type="button" class="icon-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <a href="index.html" class="brand">MARVEL</a>
+    <button type="button" class="icon-btn" id="searchBtn" aria-label="Search">&#128269;</button>
+  </header>
+
+  <div class="search-bar" id="searchBar">
+    <input type="search" id="searchInput" placeholder="Search featured groups..." />
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <nav class="drawer" id="drawer" aria-label="Navigation">
+    <a href="index.html">Timeline</a>
+    <a href="teams-and-groups.html">Teams &amp; Groups</a>
+    <a href="comics.html">Comics</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="heading-row">
+      <h1>Featured Groups</h1>
+    </div>
+
+    <section class="groups-grid" id="groupsGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle"></h3>
+        <button type="button" class="close-btn" id="closeModal">Close</button>
+      </div>
+      <p id="modalDesc"></p>
+      <div class="meta" id="modalMeta"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Leave `img` as "" for now; once you upload your image files to the repo,
+      // put each path here (e.g., "assets/avengers.jpg").
+      const groups = [
+        {
+          name: 'Avengers',
+          badge: 'MOVIES',
+          img: '',
+          desc: 'Earth’s Mightiest Heroes assembled across the Infinity Saga and Multiverse Saga.',
+          members: 'Captain America, Iron Man, Thor, Hulk, Black Widow, Hawkeye',
+          status: 'Active / Reassembling'
+        },
+        {
+          name: 'X-Men',
+          badge: 'COMICS',
+          img: '',
+          desc: 'Mutant strike team protecting a world that fears them across timelines.',
+          members: 'Cyclops, Rogue, Wolverine, Psylocke, Mystique, Professor X',
+          status: 'Multiversal'
+        },
+        {
+          name: 'Fantastic Four',
+          badge: 'MOVIES',
+          img: '',
+          desc: 'Explorers and scientists tied directly to Incursions and the road to Secret Wars.',
+          members: 'Reed Richards, Sue Storm, Johnny Storm, Ben Grimm',
+          status: 'Active'
+        },
+        {
+          name: 'Thunderbolts*',
+          badge: 'MOVIES',
+          img: '',
+          desc: 'Black-ops team of former assassins, soldiers, and anti-heroes.',
+          members: 'Yelena Belova, Bucky Barnes, Red Guardian, Ghost, U.S. Agent',
+          status: 'Active'
+        }
+      ];
+
+      const grid = document.getElementById('groupsGrid');
+      const menuBtn = document.getElementById('menuBtn');
+      const drawer = document.getElementById('drawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const searchBtn = document.getElementById('searchBtn');
+      const searchBar = document.getElementById('searchBar');
+      const searchInput = document.getElementById('searchInput');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalMeta = document.getElementById('modalMeta');
+      const closeModal = document.getElementById('closeModal');
+
+      function render(query) {
+        const q = (query || '').trim().toLowerCase();
+        const items = groups.filter((g) =>
+          !q || g.name.toLowerCase().includes(q) || g.badge.toLowerCase().includes(q)
+        );
+
+        grid.innerHTML = items.map((g, i) => `
+          <button type="button" class="group-card" data-index="${i}">
+            <div class="art-box">
+              ${
+                g.img
+                  ? `<img src="${g.img}" alt="${g.name}" />`
+                  : `<div class="art-placeholder"><span>Image Slot</span><span>${g.name}</span></div>`
+              }
+              <span class="media-badge">${g.badge}</span>
+            </div>
+            <div class="title-block">
+              <h2>${g.name}</h2>
+            </div>
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.group-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const g = items[Number(btn.dataset.index)];
+            modalTitle.textContent = g.name;
+            modalDesc.textContent = g.desc;
+            modalMeta.innerHTML = `<div><strong>Roster:</strong> ${g.members}</div><div><strong>Status:</strong> ${g.status}</div>`;
+            modalBackdrop.classList.add('open');
+          });
+        });
+      }
+
+      menuBtn.addEventListener('click', () => {
+        drawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+      });
+      drawerBackdrop.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      });
+      searchBtn.addEventListener('click', () => {
+        searchBar.classList.toggle('open');
+        if (searchBar.classList.contains('open')) searchInput.focus();
+      });
+      searchInput.addEventListener('input', () => render(searchInput.value));
+      closeModal.addEventListener('click', () => modalBackdrop.classList.remove('open'));
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+      });
+
+      render('');
+    })();
+  </script>
+</body>
+</html>
