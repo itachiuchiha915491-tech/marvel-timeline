@@ -302,24 +302,14 @@
       <div class="meta" id="modalMeta"></div>
     </div>
   </div>
-
-  <script>
+            <script>
     (function () {
-                        const groups = [
+      const groups = [
         {
           name: 'Avengers',
           badge: 'MOVIES',
           img: 'avengers.jpg',
-                  {
-          name: 'Avengers',
-          badge: 'MOVIES',
-          img: 'avengers.jpg',
           link: 'avengers.html',
-          desc: 'Earth’s Mightiest Heroes assembled across the Infinity Saga and Multiverse Saga.',
-          members: 'Captain America, Iron Man, Thor, Hulk, Black Widow, Hawkeye',
-          status: 'Active / Reassembling'
-        },
-
           desc: 'Earth’s Mightiest Heroes assembled across the Infinity Saga and Multiverse Saga.',
           members: 'Captain America, Iron Man, Thor, Hulk, Black Widow, Hawkeye',
           status: 'Active / Reassembling'
@@ -430,10 +420,6 @@
         }
       ];
 
-          
-
-
-      
       const grid = document.getElementById('groupsGrid');
       const menuBtn = document.getElementById('menuBtn');
       const drawer = document.getElementById('drawer');
@@ -456,7 +442,11 @@
         grid.innerHTML = items.map((g, i) => `
           <button type="button" class="group-card" data-index="${i}">
             <div class="art-box">
-              <img src="${g.img}" alt="${g.name}" onerror="this.outerHTML='<div class=&quot;art-placeholder&quot;><span>Missing File</span><span>${g.img}</span></div>'" />
+              ${
+                g.img
+                  ? `<img src="${g.img}" alt="${g.name}" onerror="this.outerHTML='<div class=&quot;art-placeholder&quot;><span>Missing File</span><span>${g.img}</span></div>'" />`
+                  : `<div class="art-placeholder"><span>Image Slot</span><span>${g.name}</span></div>`
+              }
               <span class="media-badge">${g.badge}</span>
             </div>
             <div class="title-block">
@@ -468,11 +458,10 @@
         grid.querySelectorAll('.group-card').forEach((btn) => {
           btn.addEventListener('click', () => {
             const g = items[Number(btn.dataset.index)];
-                        if (g.link) {
+            if (g.link) {
               window.location.href = g.link;
               return;
             }
-
             modalTitle.textContent = g.name;
             modalDesc.textContent = g.desc;
             modalMeta.innerHTML = `<div><strong>Roster:</strong> ${g.members}</div><div><strong>Status:</strong> ${g.status}</div>`;
@@ -502,5 +491,6 @@
       render('');
     })();
   </script>
+
 </body>
 </html>
