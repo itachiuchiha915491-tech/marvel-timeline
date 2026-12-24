@@ -1248,30 +1248,41 @@ if (dashCloseBtn && dashCharactersSub) {
 
     <div class="fa-footer-social-label">FOLLOW FAN ARCHIVE</div>
     <div class="fa-footer-socials" aria-label="Social links">
-      <a href="#top" aria-label="Facebook">f</a>
-      <a href="#top" aria-label="X">X</a>
-      <a href="#top" aria-label="Instagram">&#9673;</a>
-      <a href="#top" aria-label="Tumblr">t</a>
-      <a href="#top" aria-label="YouTube">&#9654;</a>
-      <a href="#top" aria-label="SoundCloud">&#9729;</a>
-      <a href="#top" aria-label="Pinterest">P</a>
-      <a href="#top" aria-label="Archive">&#9635;</a>
-      <a href="#top" aria-label="Music">&#9835;</a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9673;</a>
+      <a href="https://www.tumblr.com/" target="_blank" rel="noopener noreferrer" aria-label="Tumblr">t</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
+      <a href="https://soundcloud.com/" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud">&#9729;</a>
+      <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">P</a>
+      <a href="https://archive.org/" target="_blank" rel="noopener noreferrer" aria-label="Internet Archive">&#9635;</a>
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Spotify">&#9835;</a>
     </div>
 
     <nav class="fa-footer-links" aria-label="Footer links">
-      <a href="#top">Terms (FA)</a>
-      <a href="#top">Privacy (FA)</a>
-      <a href="#top">Regional Notice (FA)</a>
-      <a href="#top">Cookie Note (FA)</a>
-      <a href="#top">Archive Scope (FA)</a>
-      <a href="#top">Surya M License Agreement</a>
-      <a href="#top">Ad-Free Notice (FA)</a>
+      <a href="#terms-fa" data-fa-doc="terms">Terms (FA)</a>
+      <a href="#privacy-fa" data-fa-doc="privacy">Privacy (FA)</a>
+      <a href="#regional-fa" data-fa-doc="regional">Regional Notice (FA)</a>
+      <a href="#cookie-fa" data-fa-doc="cookie">Cookie Note (FA)</a>
+      <a href="#scope-fa" data-fa-doc="scope">Archive Scope (FA)</a>
+      <a href="#license-fa" data-fa-doc="license">Surya M License Agreement</a>
+      <a href="#adfree-fa" data-fa-doc="adfree">Ad-Free Notice (FA)</a>
     </nav>
 
     <div class="fa-footer-copy">&copy; 2026 Surya M &bull; FA (Unofficial Archive)</div>
   </div>
 </footer>
+
+<div id="fa-legal-modal" class="fa-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fa-modal-title" hidden>
+  <div class="fa-modal-card">
+    <div class="fa-modal-head">
+      <h2 id="fa-modal-title"></h2>
+      <button type="button" id="fa-modal-close" aria-label="Close pop-up">&times;</button>
+    </div>
+    <div id="fa-modal-body" class="fa-modal-body"></div>
+  </div>
+</div>
+
 
 <style>
   #fa-site-footer {
@@ -1370,6 +1381,130 @@ if (dashCloseBtn && dashCharactersSub) {
     color: #b3b3b3;
   }
 </style>
+.fa-modal-backdrop[hidden] { display: none; }
+.fa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.fa-modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #1b1b1b;
+  color: #f3f3f3;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.fa-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+}
+.fa-modal-head h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
+}
+#fa-modal-close {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fa-modal-body {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d4d4d4;
+}
+.fa-modal-body p { margin: 0 0 10px; }
+</style>
+<script>
+(() => {
+  const docs = {
+    terms: {
+      title: 'Terms & Conditions — FAN ARCHIVE',
+      paragraphs: [
+        'FAN ARCHIVE (FA) is an unofficial, fan-curated reference project by Surya M for exploring MCU timelines, lore notes, and UI concepts.',
+        'It is not affiliated with, endorsed by, or sponsored by Marvel Entertainment, Disney, or their subsidiaries. Trademarks and character names belong to their respective owners.',
+        'Content is provided as-is for personal reference and educational experimentation.'
+      ]
+    },
+    privacy: {
+      title: 'Privacy Policy — FAN ARCHIVE',
+      paragraphs: [
+        'FAN ARCHIVE does not run its own account registration or sell personal data.',
+        'Preferences such as watch progress or session flags may be stored locally in your browser (localStorage / sessionStorage) on your device.',
+        'Tapping social icons opens external platforms governed by their own privacy policies.'
+      ]
+    },
+    regional: {
+      title: 'Regional Notice (FA)',
+      paragraphs: ['Availability of external trailers, streaming services, and linked apps varies by region and carrier.']
+    },
+    cookie: {
+      title: 'Cookie & Storage Note (FA)',
+      paragraphs: ['This static archive relies primarily on browser storage for UI state rather than advertising trackers.']
+    },
+    scope: {
+      title: 'Archive Scope (FA)',
+      paragraphs: ['Covers curated timeline ordering, reference breakdowns, and experimental front-end layouts.']
+    },
+    license: {
+      title: 'Surya M License Agreement',
+      paragraphs: ['Custom layout code and curation notes are maintained by Surya M; underlying franchise IP remains with its rights holders.']
+    },
+    adfree: {
+      title: 'Ad-Free Notice (FA)',
+      paragraphs: ['The FAN ARCHIVE interface does not inject third-party display ads; external destinations may show their own prompts.']
+    }
+  };
+
+  const backdrop = document.getElementById('fa-legal-modal');
+  const titleEl = document.getElementById('fa-modal-title');
+  const bodyEl = document.getElementById('fa-modal-body');
+  const closeBtn = document.getElementById('fa-modal-close');
+  if (!backdrop || !titleEl || !bodyEl || !closeBtn) return;
+
+  const openDoc = (key) => {
+    const doc = docs[key] || docs.terms;
+    titleEl.textContent = doc.title;
+    bodyEl.innerHTML = doc.paragraphs.map((p) => `<p>${p}</p>`).join('');
+    backdrop.hidden = false;
+  };
+
+  const closeDoc = () => { backdrop.hidden = true; };
+
+  document.querySelectorAll('#fa-site-footer [data-fa-doc]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      openDoc(link.getAttribute('data-fa-doc'));
+    });
+  });
+
+  closeBtn.addEventListener('click', closeDoc);
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeDoc(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !backdrop.hidden) closeDoc(); });
+})();
+</script>
 
 
 </body>
