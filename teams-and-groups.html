@@ -310,6 +310,16 @@
           name: 'Avengers',
           badge: 'MOVIES',
           img: 'avengers.jpg',
+                  {
+          name: 'Avengers',
+          badge: 'MOVIES',
+          img: 'avengers.jpg',
+          link: 'avengers.html',
+          desc: 'Earth’s Mightiest Heroes assembled across the Infinity Saga and Multiverse Saga.',
+          members: 'Captain America, Iron Man, Thor, Hulk, Black Widow, Hawkeye',
+          status: 'Active / Reassembling'
+        },
+
           desc: 'Earth’s Mightiest Heroes assembled across the Infinity Saga and Multiverse Saga.',
           members: 'Captain America, Iron Man, Thor, Hulk, Black Widow, Hawkeye',
           status: 'Active / Reassembling'
@@ -458,6 +468,11 @@
         grid.querySelectorAll('.group-card').forEach((btn) => {
           btn.addEventListener('click', () => {
             const g = items[Number(btn.dataset.index)];
+                        if (g.link) {
+              window.location.href = g.link;
+              return;
+            }
+
             modalTitle.textContent = g.name;
             modalDesc.textContent = g.desc;
             modalMeta.innerHTML = `<div><strong>Roster:</strong> ${g.members}</div><div><strong>Status:</strong> ${g.status}</div>`;
