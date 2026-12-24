@@ -1,1 +1,374 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers | Marvel Timeline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #151515;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      height: 56px;
+      background: #202020;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .brand {
+      background: #e62429;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: -1.3px;
+      padding: 5px 12px;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    /* Hero + Dark Summary */
+    .hero-img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #151515;
+    }
+    .summary-band {
+      background: #151515;
+      color: #ffffff;
+      padding: 28px 20px 26px;
+    }
+    .summary-band h1 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .summary-band p {
+      font-size: 19px;
+      line-height: 1.45;
+      color: #f3f3f3;
+      max-width: 760px;
+    }
+
+    /* Sticky Sub-Tabs */
+    .sub-tabs {
+      position: sticky;
+      top: 56px;
+      z-index: 30;
+      background: #151515;
+      border-top: 1px solid #2c2c2c;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      color: #b8b8b8;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 14px 8px;
+      line-height: 1.25;
+      cursor: pointer;
+      position: relative;
+    }
+    .tab-btn.active {
+      color: #ffffff;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: #e62429;
+    }
+
+    /* Article Content */
+    .report {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .section-kicker {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #151515;
+      margin-bottom: 18px;
+    }
+    .sub-heading {
+      font-size: 25px;
+      font-weight: 800;
+      color: #151515;
+      margin: 8px 0 18px;
+    }
+    .report p {
+      font-size: 20px;
+      line-height: 1.55;
+      color: #1d1d1d;
+      margin-bottom: 24px;
+    }
+    .story-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 8px 0 26px;
+      background: #151515;
+    }
+    .team-spirit {
+      font-size: 30px;
+      font-weight: 900;
+      color: #151515;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .placeholder-box {
+      border-left: 4px solid #e62429;
+      background: #f5f5f5;
+      padding: 18px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #222222;
+    }
+
+    /* Drawer & Search */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      width: 270px;
+      height: 100%;
+      background: #202020;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .drawer a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 8px;
+      border-bottom: 1px solid #323232;
+    }
+    .search-bar {
+      display: none;
+      background: #202020;
+      padding: 10px 14px 14px;
+      position: sticky;
+      top: 56px;
+      z-index: 39;
+    }
+    .search-bar.open { display: block; }
+    .search-bar input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 3px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <button type="button" class="icon-btn" id="menuBtn" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+
+    <a href="index.html" class="brand">MARVEL</a>
+
+    <button type="button" class="icon-btn" id="searchBtn" aria-label="Search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.65" y1="16.65" x2="21" y2="21" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="search-bar" id="searchBar">
+    <input type="search" id="pageSearch" placeholder="Jump to section (e.g. Idea, Tesseract, Helicarrier, Spirit)..." />
+  </div>
+
+  <img src="avengers.jpg" alt="Avengers" class="hero-img" />
+
+  <section class="summary-band">
+    <h1>AVENGERS</h1>
+    <p>Earth's Mightiest Heroes stand as the planet's first line of defense against the most powerful threats in the universe.</p>
+  </section>
+
+  <nav class="sub-tabs" role="tablist" aria-label="Avengers Report Sections">
+    <button type="button" class="tab-btn" data-tab="overview">OVERVIEW</button>
+    <button type="button" class="tab-btn active" data-tab="screen">ON SCREEN FULL REPORT</button>
+    <button type="button" class="tab-btn" data-tab="comics">IN COMICS FULL REPORT</button>
+  </nav>
+
+  <main class="report">
+    <!-- Tab 1: Overview -->
+    <section class="tab-panel" id="panel-overview">
+      <div class="section-kicker">OVERVIEW</div>
+      <div class="placeholder-box">
+        Earth's Mightiest Heroes assembled by Nick Fury and S.H.I.E.L.D. Add your extra overview notes, roster cards, or timeline links here anytime.
+      </div>
+    </section>
+
+    <!-- Tab 2: On Screen Full Report (matches uploaded reference sequence) -->
+    <section class="tab-panel active" id="panel-screen">
+      <div class="section-kicker">HISTORY</div>
+
+      <h2 class="sub-heading" id="sec-idea">There Was an Idea</h2>
+      <p>
+        The Avengers Initiative was the brainchild of S.H.I.E.L.D. Director Nick Fury. He first approached Tony Stark with the idea, following Tony's defeat of Obadiah Stane and his subsequent public announcement that he was Iron Man. Fury kept his eye on several potential members, as Bruce Banner struggled with life as the Hulk, the Asgardian Thor appeared on Earth, and Steve Rogers, AKA World War II hero Captain America, was discovered alive decades after his apparent death. In the meantime, some of S.H.I.E.L.D.'s most skilled members, Black Widow (Natasha Romanoff), and Hawkeye (Clint Barton), were making a name for themselves and impressing Fury.
+      </p>
+
+      <p id="sec-tesseract">
+        Once the Asgardian trickster god Loki arrived on Earth and absconded with the massively powerful object known as the Tesseract&mdash;possessing Hawkeye and turning him into his brainwashed pawn in the process&mdash;Fury found it necessary to finally bring together his potential super team, calling in Romanoff, Banner, Rogers and Stark. Captain America and Iron Man, assisted by Black Widow, were able to capture Loki, but during their flight back to S.H.I.E.L.D., Thor arrived, attempting to bring his brother back to Asgard to face justice. A fight ensued between Thor and Iron Man, but Captain America broke it up, and the group all returned with their prisoner, Loki, to the S.H.I.E.L.D. Helicarrier.
+      </p>
+
+      <img
+        src="avengers-forest.webp"
+        alt="Thor, Iron Man, and Captain America in the forest"
+        class="story-img"
+        onerror="this.src='avengers.jpg'"
+      />
+
+      <p id="sec-helicarrier">
+        While Stark and Banner found some common ground through their love of science, the would-be team were at odds as they discussed their next course of action, and arguments escalated in the wake of discovering that S.H.I.E.L.D. had been using the Tesseract to recreate dangerous HYDRA weapons.
+      </p>
+
+      <p>
+        Loki revealed that it was his plan to be captured all along and triggered Banner to turn into the Hulk. While engaging in a fight with Thor, Hulk nearly destroyed the Helicarrier, before crashing down to Earth. Escaping in the chaos, Loki then ejected Thor from the Helicarrier in his own enclosed cell and retrieved his scepter, killing Phil Coulson with it. Black Widow fought Hawkeye, who had arrived to help Loki, managing to bring her friend back to his true self in the process. Loki continued on to New York where, with the help of the brainwashed Dr. Erik Selvig, he opened a portal into space, unleashing a devastating Chitauri army.
+      </p>
+
+      <img
+        src="avengers-assemble.webp"
+        alt="The Avengers assembled during the Battle of New York"
+        class="story-img"
+        onerror="this.src='avengers.jpg'"
+      />
+
+      <p id="sec-new-york">
+        Motivated by the tragic death of Phil Coulson, Iron Man, Black Widow, Captain America, and Hawkeye all headed to New York to fight Loki and his invading Chitauri forces, and were soon joined again by Thor and Hulk, with the six heroes truly assembling as the Avengers for the first time.
+      </p>
+
+      <h2 class="team-spirit" id="sec-spirit">Team Spirit</h2>
+    </section>
+
+    <!-- Tab 3: In Comics Full Report -->
+    <section class="tab-panel" id="panel-comics">
+      <div class="section-kicker">IN COMICS FULL REPORT</div>
+      <div class="placeholder-box">
+        Comics history notes can be added here in future updates.
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <nav class="drawer">
+      <a href="index.html">Timeline Home</a>
+      <a href="teams-and-groups.html">Teams &amp; Groups</a>
+      <a href="characters.html">Characters</a>
+      <a href="comics.html">Comics</a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const searchBtn = document.getElementById('searchBtn');
+      const searchBar = document.getElementById('searchBar');
+      const pageSearch = document.getElementById('pageSearch');
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = {
+        overview: document.getElementById('panel-overview'),
+        screen: document.getElementById('panel-screen'),
+        comics: document.getElementById('panel-comics')
+      };
+
+      menuBtn.addEventListener('click', () => drawerBackdrop.classList.add('open'));
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open');
+      });
+
+      searchBtn.addEventListener('click', () => {
+        searchBar.classList.toggle('open');
+        if (searchBar.classList.contains('open')) pageSearch.focus();
+      });
+
+      pageSearch.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const q = pageSearch.value.trim().toLowerCase();
+        const targets = [
+          { keys: ['idea', 'fury', 'history'], el: document.getElementById('sec-idea') },
+          { keys: ['tesseract', 'loki'], el: document.getElementById('sec-tesseract') },
+          { keys: ['helicarrier', 'hydra', 'coulson'], el: document.getElementById('sec-helicarrier') },
+          { keys: ['new york', 'chitauri', 'assemble'], el: document.getElementById('sec-new-york') },
+          { keys: ['spirit', 'team'], el: document.getElementById('sec-spirit') }
+        ];
+        const match = targets.find((t) => t.keys.some((k) => q.includes(k)));
+        if (match && match.el) {
+          document.querySelector('[data-tab="screen"]').click();
+          match.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          Object.values(panels).forEach((p) => p.classList.remove('active'));
+          const target = panels[btn.dataset.tab];
+          if (target) target.classList.add('active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
