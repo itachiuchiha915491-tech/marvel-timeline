@@ -13,6 +13,174 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       min-height: 100vh;
     }
+    /* Footer */
+    .site-footer {
+      background: #151515;
+      color: #a8a8a8;
+      text-align: center;
+    }
+    .footer-app-band {
+      padding: 40px 20px 36px;
+      border-bottom: 1px solid #262626;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-app-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .comics-mark {
+      background: #e62429;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      padding: 3px 6px;
+      line-height: 1;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+    .comics-word {
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: -1px;
+      line-height: 0.92;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+    .footer-app-title {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-align: left;
+    }
+    .footer-app-sub {
+      color: #d0d0d0;
+      font-size: 13px;
+      text-align: left;
+    }
+    .webtoon-pill {
+      background: #00dc64;
+      color: #111111;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 2px;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .footer-social-band {
+      padding: 34px 20px 30px;
+    }
+    .footer-social-title {
+      color: #9e9e9e;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .social-grid {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px 34px;
+    }
+    .social-link {
+      color: #787878;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      transition: color 0.15s ease;
+    }
+    .social-link:hover {
+      color: #ffffff;
+    }
+    .footer-legal-band {
+      padding: 6px 18px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: #8b8b8b;
+    }
+    .legal-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+    }
+    .legal-link {
+      color: #8b8b8b;
+      text-decoration: none;
+      background: none;
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    .legal-link:hover {
+      color: #ffffff;
+    }
+
+    /* Surya M License Modal */
+    .license-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+    .license-backdrop.open {
+      display: flex;
+    }
+    .license-card {
+      width: 100%;
+      max-width: 520px;
+      background: #1b1c20;
+      color: #f3f3f3;
+      border-top: 4px solid #e62429;
+      padding: 22px 20px;
+      text-align: left;
+    }
+    .license-card h3 {
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .license-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #d4d4d4;
+      margin-bottom: 10px;
+    }
+    .license-close {
+      background: #e62429;
+      color: #ffffff;
+      border: 0;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      cursor: pointer;
+    }
 
     /* Top Bar */
     .top-bar {
@@ -589,6 +757,68 @@
       </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="footer-app-band">
+      <div class="footer-app-row">
+        <div>
+          <span class="comics-mark">MARVEL</span>
+          <div class="comics-word">COMICS</div>
+        </div>
+        <div>
+          <div class="footer-app-title">DOWNLOAD THE APP</div>
+          <div class="footer-app-sub">Powered by <span class="webtoon-pill">WEBTOON</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-social-band">
+      <div class="footer-social-title">FOLLOW MARVEL</div>
+      <div class="social-grid" aria-label="Social Links">
+        <a class="social-link" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a class="social-link" href="https://x.com" target="_blank" rel="noopener" aria-label="X">X</a>
+        <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">&#9678;</a>
+        <a class="social-link" href="https://tumblr.com" target="_blank" rel="noopener" aria-label="Tumblr">t</a>
+        <a class="social-link" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">&#9654;</a>
+        <a class="social-link" href="https://snapchat.com" target="_blank" rel="noopener" aria-label="Snapchat">&#9729;</a>
+        <a class="social-link" href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">P</a>
+        <a class="social-link" href="https://twitch.tv" target="_blank" rel="noopener" aria-label="Twitch">&#9635;</a>
+        <a class="social-link" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">&#9835;</a>
+      </div>
+    </div>
+
+    <div class="footer-legal-band">
+      <div class="legal-row">
+        <button type="button" class="legal-link" data-open-license>Terms of Use</button>
+        <button type="button" class="legal-link" data-open-license>Privacy Policy</button>
+        <button type="button" class="legal-link" data-open-license>Your US State Privacy Rights</button>
+      </div>
+      <div class="legal-row">
+        <button type="button" class="legal-link" data-open-license>Your Privacy Choices</button>
+        <button type="button" class="legal-link" data-open-license>Children's Online Privacy Policy</button>
+      </div>
+      <div class="legal-row">
+        <button type="button" class="legal-link" id="openSuryaLicense">Surya M License Agreement</button>
+        <button type="button" class="legal-link" data-open-license>Interest-Based Ads</button>
+        <span>&copy;2026 MARVEL &bull; Curated by Surya M</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="license-backdrop" id="licenseBackdrop" role="dialog" aria-modal="true" aria-labelledby="licenseTitle">
+    <div class="license-card">
+      <h3 id="licenseTitle">Surya M Archive &amp; Compilation License v1.0</h3>
+      <p>
+        <strong>Licensor / Curator:</strong> Surya M (<code>marvel-timeline</code> GitHub Pages Archive)
+      </p>
+      <p>
+        <strong>Scope:</strong> Personal non-commercial editorial compilation, UI layout, section anchors, and custom notes authored for this repository are licensed under the <strong>Surya M Personal Archive License</strong> for viewing, study, and personal forks with attribution to <strong>Surya M</strong>.
+      </p>
+      <p>
+        <strong>Trademark Notice:</strong> Avengers, Marvel, and related character names or stills remain the property of their respective rights holders; this page is an unofficial fan archive and does not claim official endorsement.
+      </p>
+      <button type="button" class="license-close" id="closeLicense">Close</button>
+    </div>
+  </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop">
     <nav class="drawer">
@@ -649,6 +879,24 @@
           if (target) target.classList.add('active');
         });
       });
+            const licenseBackdrop = document.getElementById('licenseBackdrop');
+      const openSuryaLicense = document.getElementById('openSuryaLicense');
+      const closeLicense = document.getElementById('closeLicense');
+      document.querySelectorAll('[data-open-license]').forEach((el) => {
+        el.addEventListener('click', () => licenseBackdrop.classList.add('open'));
+      });
+      if (openSuryaLicense) {
+        openSuryaLicense.addEventListener('click', () => licenseBackdrop.classList.add('open'));
+      }
+      if (closeLicense) {
+        closeLicense.addEventListener('click', () => licenseBackdrop.classList.remove('open'));
+      }
+      if (licenseBackdrop) {
+        licenseBackdrop.addEventListener('click', (e) => {
+          if (e.target === licenseBackdrop) licenseBackdrop.classList.remove('open');
+        });
+      }
+
     })();
   </script>
 </body>
