@@ -1,1 +1,231 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Characters | Marvel Timeline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #121212;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Top Bar (Matches index.html) ===== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: #202020;
+      border-bottom: 1px solid #393939;
+      height: 52px;
+    }
+    .top-bar-brand {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e62429;
+      color: #ffffff;
+      font-family: "Impact", "Arial Narrow", "Roboto Condensed", sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      letter-spacing: -2px;
+      line-height: 1;
+      padding: 0 8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transform: scaleY(1.08);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 8px 4px;
+      transition: color 0.15s ease;
+    }
+    .back-btn:hover { color: #ffffff; }
+
+    /* ===== Main Content Card ===== */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background: radial-gradient(circle at 50% 25%, #1e1e1e 0%, #121212 70%);
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .stripe {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #e62429,
+        #e62429 12px,
+        #262626 12px,
+        #262626 24px
+      );
+    }
+    .card-body {
+      padding: 40px 28px 36px;
+    }
+    .icon-wrap {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 22px;
+      border: 1px solid #3a3a3a;
+      background: #222222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e62429;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #f5c518;
+      margin-bottom: 14px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f5c518;
+      box-shadow: 0 0 8px rgba(245, 197, 24, 0.65);
+    }
+    h1 {
+      font-family: "Roboto Condensed", "Arial Narrow", Impact, sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    p {
+      color: #a8a8a8;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #888888;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 4px;
+      width: 100%;
+      background: #2b2b2b;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 15%;
+      background: #e62429;
+    }
+    .cta {
+      display: inline-block;
+      width: 100%;
+      background: #e62429;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      transition: background 0.15s ease;
+    }
+    .cta:hover { background: #c91d22; }
+    .footer-note {
+      border-top: 1px solid #262626;
+      padding: 14px 20px;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #6f6f6f;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="index.html" class="back-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back
+    </a>
+    <a href="index.html" class="top-bar-brand">MARVEL</a>
+    <div style="width: 56px;"></div>
+  </header>
+
+  <main class="stage">
+    <section class="card">
+      <div class="stripe"></div>
+      <div class="card-body">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+        </div>
+
+        <div class="status">
+          <span class="status-dot"></span>
+          Under Construction
+        </div>
+
+        <h1>Characters Archive</h1>
+        <p>This section is currently being rebuilt from the ground up. Character profiles will be added individually to ensure complete accuracy and a cleaner design.</p>
+
+        <div class="progress-meta">
+          <span>Rebuild Status</span>
+          <span>Phase 1</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+
+        <a href="index.html" class="cta">Return to Timeline</a>
+      </div>
+      <div class="footer-note">MCU Timeline &bull; Archive Maintenance</div>
+    </section>
+  </main>
+</body>
+</html>
