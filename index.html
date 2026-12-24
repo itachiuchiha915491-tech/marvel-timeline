@@ -1437,44 +1437,124 @@ if (dashCloseBtn && dashCharactersSub) {
 }
 .fa-modal-body p { margin: 0 0 10px; }
 </style>
+<style>
+  .fa-modal-backdrop[hidden] { display: none !important; }
+  .fa-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .fa-modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: #1c1d21;
+    color: #e4e4e7;
+    border-top: 4px solid #e62429;
+    border-radius: 2px;
+    padding: 26px 24px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    text-align: left;
+  }
+  .fa-modal-card h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+  .fa-modal-body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d4d4d8;
+  }
+  .fa-modal-body p {
+    margin: 0 0 12px;
+  }
+  .fa-modal-body strong {
+    color: #ffffff;
+  }
+  #fa-modal-close {
+    margin-top: 10px;
+    background: #e62429;
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+</style>
+
+<div id="fa-legal-modal" class="fa-modal-backdrop" role="dialog" aria-modal="true" hidden>
+  <div class="fa-modal-card">
+    <h2 id="fa-modal-title"></h2>
+    <div id="fa-modal-body" class="fa-modal-body"></div>
+    <button type="button" id="fa-modal-close">CLOSE</button>
+  </div>
+</div>
+
 <script>
+
 (() => {
   const docs = {
     terms: {
-      title: 'Terms & Conditions — FAN ARCHIVE',
+      title: 'SURYA M ARCHIVE & COMPILATION LICENSE V1.0',
       paragraphs: [
-        'FAN ARCHIVE (FA) is an unofficial, fan-curated reference project by Surya M for exploring MCU timelines, lore notes, and UI concepts.',
-        'It is not affiliated with, endorsed by, or sponsored by Marvel Entertainment, Disney, or their subsidiaries. Trademarks and character names belong to their respective owners.',
-        'Content is provided as-is for personal reference and educational experimentation.'
+        '<strong>Curator:</strong> Surya M (marvel-timeline GitHub Pages Archive)',
+        '<strong>Scope:</strong> The custom HTML, CSS layout, tab interactions, and section anchors authored for this archive are credited to <strong>Surya M</strong> for non-commercial display and study. Buttons tagged <strong>(FA)</strong> open this summary rather than corporate legal policies.',
+        '<strong>Third-Party Rights:</strong> Marvel, Avengers, character names, logos, and film stills remain the property of their respective rights holders. This site is unofficial and not endorsed by Marvel or Disney.'
       ]
     },
     privacy: {
-      title: 'Privacy Policy — FAN ARCHIVE',
+      title: 'PRIVACY POLICY — FAN ARCHIVE',
       paragraphs: [
-        'FAN ARCHIVE does not run its own account registration or sell personal data.',
-        'Preferences such as watch progress or session flags may be stored locally in your browser (localStorage / sessionStorage) on your device.',
-        'Tapping social icons opens external platforms governed by their own privacy policies.'
+        '<strong>Data Collection:</strong> FAN ARCHIVE does not run account registration, analytics trackers, or sell personal data.',
+        '<strong>Local Storage:</strong> Preferences such as watch progress or intro session flags stay locally in your browser on your device.',
+        '<strong>External Links:</strong> Tapping social icons opens third-party platforms governed by their own privacy policies.'
       ]
     },
     regional: {
-      title: 'Regional Notice (FA)',
-      paragraphs: ['Availability of external trailers, streaming services, and linked apps varies by region and carrier.']
+      title: 'REGIONAL NOTICE (FA)',
+      paragraphs: [
+        'Availability of external trailers, streaming services, and linked apps varies by region and carrier.'
+      ]
     },
     cookie: {
-      title: 'Cookie & Storage Note (FA)',
-      paragraphs: ['This static archive relies primarily on browser storage for UI state rather than advertising trackers.']
+      title: 'COOKIE & STORAGE NOTE (FA)',
+      paragraphs: [
+        'This static archive uses browser storage strictly for UI state rather than advertising cookies.'
+      ]
     },
     scope: {
-      title: 'Archive Scope (FA)',
-      paragraphs: ['Covers curated timeline ordering, reference breakdowns, and experimental front-end layouts.']
+      title: 'ARCHIVE SCOPE (FA)',
+      paragraphs: [
+        'Covers curated timeline ordering, reference breakdowns, and experimental front-end layouts maintained by <strong>Surya M</strong>.'
+      ]
     },
     license: {
-      title: 'Surya M License Agreement',
-      paragraphs: ['Custom layout code and curation notes are maintained by Surya M; underlying franchise IP remains with its rights holders.']
+      title: 'SURYA M ARCHIVE & COMPILATION LICENSE V1.0',
+      paragraphs: [
+        '<strong>Curator:</strong> Surya M (marvel-timeline GitHub Pages Archive)',
+        '<strong>Scope:</strong> Custom layout code and curation notes are credited to <strong>Surya M</strong> for non-commercial display and study.',
+        '<strong>Third-Party Rights:</strong> All franchise IP remains with Marvel, Disney, and their respective rights holders.'
+      ]
     },
     adfree: {
-      title: 'Ad-Free Notice (FA)',
-      paragraphs: ['The FAN ARCHIVE interface does not inject third-party display ads; external destinations may show their own prompts.']
+      title: 'AD-FREE NOTICE (FA)',
+      paragraphs: [
+        'The FAN ARCHIVE interface does not inject third-party display ads. External destinations may show their own prompts.'
+      ]
     }
   };
 
@@ -1505,6 +1585,7 @@ if (dashCloseBtn && dashCharactersSub) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !backdrop.hidden) closeDoc(); });
 })();
 </script>
+
 
 
 </body>
